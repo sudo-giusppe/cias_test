@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { animate } from "motion";
 import {
   cancelFrame,
   frame,
+  hover,
   motionValue,
   press,
   transformValue,
@@ -273,6 +274,7 @@ export function ThreeTslLogo() {
     const canvasEl = canvas;
     const stageEl = stage;
     let disposed = false;
+    let stopHover: (() => void) | undefined;
     let stopPress: (() => void) | undefined;
     let renderProcess: ((data: { timestamp: number }) => void) | undefined;
 
@@ -331,16 +333,26 @@ export function ThreeTslLogo() {
       });
 
       if (!reduceMotion) {
-        animate(globeValue, 0, {
-          type: "spring",
-          stiffness: 55,
-          damping: 16,
-          mass: 1,
-          delay: 0.8,
+        stopHover = hover(canvasEl, () => {
+          animate(globeValue, 0, {
+            type: "spring",
+            stiffness: 110,
+            damping: 18,
+            mass: 0.9,
+          });
+
+          return () => {
+            animate(globeValue, 1, {
+              type: "spring",
+              stiffness: 70,
+              damping: 16,
+              mass: 1,
+            });
+          };
         });
 
         stopPress = press(canvasEl, () => {
-          animate(globeValue, 1, {
+          animate(globeValue, 0, {
             type: "spring",
             stiffness: 120,
             damping: 18,
@@ -348,7 +360,7 @@ export function ThreeTslLogo() {
           });
 
           return () => {
-            animate(globeValue, 0, {
+            animate(globeValue, 1, {
               type: "spring",
               stiffness: 70,
               damping: 16,
@@ -369,6 +381,7 @@ export function ThreeTslLogo() {
 
       return () => {
         observer.disconnect();
+        stopHover?.();
         stopPress?.();
         if (renderProcess) cancelFrame(renderProcess);
         renderer.dispose();
@@ -405,13 +418,19 @@ export function ThreeTslLogo() {
             />
           </div>
         ) : (
-          <canvas
-            ref={canvasRef}
-            role="button"
-            tabIndex={0}
-            aria-label="Mantén presionado para formar el globo de partículas"
-            className="relative z-10 block size-full cursor-pointer touch-none"
-          />
+          <motion.div
+            className="relative z-10 size-full"
+            animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <canvas
+              ref={canvasRef}
+              role="button"
+              tabIndex={0}
+              aria-label="Pasa el cursor para formar el logo de América Sustentable"
+              className="block size-full cursor-pointer touch-none"
+            />
+          </motion.div>
         )}
       </div>
 
@@ -420,8 +439,11 @@ export function ThreeTslLogo() {
           <span className="size-1.5 rounded-full bg-lime-deep" />
           VII CIAS · 20—21 octubre 2027
         </span>
-        <span className="text-[0.6rem] text-muted">
-          Mantén presionado para formar el globo
+        <span className="hidden text-[0.6rem] text-muted sm:block">
+          Pasa el cursor para formar el logo
+        </span>
+        <span className="text-[0.6rem] text-muted sm:hidden">
+          Mantén presionado para formar el logo
         </span>
       </div>
     </div>
