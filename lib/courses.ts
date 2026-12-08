@@ -33,7 +33,24 @@ export const categories: Array<CourseCategory | "Todos"> = [
   "Transversal",
 ];
 
+export const featuredCourse: Course = {
+  id: "economia-circular-clima-residuos",
+  title: "Economía circular, cambio climático y gestión de residuos",
+  summary:
+    "Programa aplicado para diseñar estrategias circulares, medir la huella de carbono y gestionar residuos bajo la Ley REP, con herramientas para implementar desde el primer día.",
+  category: "Transversal",
+  level: "Intermedio",
+  hours: 24,
+  modality: "Online en vivo",
+  start: "12 ago 2026",
+  price: 320,
+  instructor: "Equipo docente CIAS",
+  seats: 30,
+  featured: true,
+};
+
 export const courses: Course[] = [
+  featuredCourse,
   {
     id: "rep-practica",
     title: "Ley REP en la práctica: obligaciones, metas y SIG",

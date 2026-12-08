@@ -4,33 +4,60 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  BookOpen,
   Building2,
+  CalendarDays,
   Check,
   Clock,
   GraduationCap,
+  Monitor,
   Sparkles,
   Users,
 } from "lucide-react";
-import { CoursesExplorer } from "@/components/courses-explorer";
-import { learningPaths } from "@/lib/courses";
+import { featuredCourse } from "@/lib/courses";
 
 export const metadata: Metadata = {
   title: "Cursos de capacitación",
   description:
-    "Cursos de capacitación en Ley REP, análisis de ciclo de vida con openLCA, economía circular, riesgos, gestión humanitaria y compliance ambiental.",
+    "Curso de capacitación aplicada en economía circular, cambio climático y gestión de residuos, con casos reales, herramientas abiertas y certificación digital.",
 };
 
 const stats = [
-  { value: "9", label: "programas activos" },
+  { value: "1", label: "programa activo" },
   { value: "1.200", label: "profesionales formados" },
   { value: "92%", label: "satisfacción" },
   { value: "100%", label: "certificación digital" },
 ];
 
+const modules = [
+  {
+    n: "01",
+    title: "Economía circular aplicada",
+    description:
+      "Ecodiseño, reciclabilidad y modelos de valorización para cerrar el ciclo de los materiales.",
+  },
+  {
+    n: "02",
+    title: "Cambio climático y huella de carbono",
+    description:
+      "Alcances 1, 2 y 3, ISO 14064 y planes de mitigación con métricas verificables.",
+  },
+  {
+    n: "03",
+    title: "Gestión de residuos y Ley REP",
+    description:
+      "Obligaciones, metas, SIG y trazabilidad de productos prioritarios.",
+  },
+  {
+    n: "04",
+    title: "Implementación y reporte",
+    description:
+      "Indicadores, evidencia y comunicación de resultados para la toma de decisiones.",
+  },
+];
+
 const faqs = [
   {
-    q: "¿Los cursos entregan certificado?",
+    q: "¿El curso entrega certificado?",
     a: "Sí. Al completar el 75% de las sesiones y la evaluación final recibes un certificado digital verificable, con horas y contenidos.",
   },
   {
@@ -39,11 +66,13 @@ const faqs = [
   },
   {
     q: "¿Las clases quedan grabadas?",
-    a: "En los cursos online en vivo las sesiones se graban y quedan disponibles por 60 días. Los cursos autogestionados tienen acceso por 6 meses.",
+    a: "Sí. Las sesiones se graban y quedan disponibles por 60 días, junto con el material descargable del programa.",
   },
 ];
 
 export default function CursosPage() {
+  const course = featuredCourse;
+
   return (
     <>
       {/* Hero */}
@@ -64,22 +93,23 @@ export default function CursosPage() {
               </div>
 
               <h1 className="mt-6 max-w-2xl font-display text-[2.8rem] leading-[0.98] font-medium tracking-tight text-ink sm:text-6xl lg:text-[4rem]">
-                Capacitación que se aplica{" "}
-                <span className="italic text-moss">el lunes</span>.
+                Capacitación aplicada en la{" "}
+                <span className="italic text-moss">economía circular</span>, el cambio climático y
+                la gestión de residuos.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft">
-                Programas técnicos y breves para equipos de sostenibilidad, operaciones,
-                cumplimiento y territorio. Casos reales, herramientas abiertas y relatores que
-                trabajan en terreno.
+                Un programa técnico y aplicado para equipos de sostenibilidad, operaciones y
+                cumplimiento. Casos reales, herramientas abiertas y relatores que trabajan en
+                terreno.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="#catalogo"
+                  href="#curso"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-moss"
                 >
-                  Ver catálogo completo <ArrowRight className="size-4" />
+                  Conocer el curso <ArrowRight className="size-4" />
                 </Link>
                 <Link
                   href="#empresas"
@@ -95,23 +125,23 @@ export default function CursosPage() {
                 <div className="absolute -top-12 -right-8 size-40 rounded-full border border-paper/10" aria-hidden="true" />
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-lime/15 px-2.5 py-1 text-[0.58rem] font-semibold tracking-[0.14em] text-lime uppercase">
-                    <Sparkles className="size-3" /> Ruta destacada
+                    <Sparkles className="size-3" /> Curso 2026
                   </span>
                   <span className="font-display text-sm italic text-paper/40">01</span>
                 </div>
 
                 <h2 className="mt-5 font-display text-3xl font-medium tracking-tight">
-                  Especialización REP
+                  {course.title}
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-paper/60">
-                  Tres cursos, una ruta. Del marco legal a la operación y el compliance.
+                  {course.summary}
                 </p>
 
                 <ul className="mt-6 space-y-3 border-t border-paper/10 pt-5">
                   {[
-                    "Ley REP en la práctica",
-                    "Economía circular para envases",
-                    "Compliance ambiental y auditoría",
+                    "Economía circular y ecodiseño",
+                    "Cambio climático y huella de carbono",
+                    "Gestión de residuos y Ley REP",
                   ].map((item, index) => (
                     <li key={item} className="flex items-center gap-3 text-sm text-paper/85">
                       <span className="grid size-6 shrink-0 place-items-center rounded-full border border-paper/15 text-[0.6rem] text-lime">
@@ -124,14 +154,13 @@ export default function CursosPage() {
 
                 <div className="mt-6 flex items-end justify-between border-t border-paper/10 pt-5">
                   <div>
-                    <p className="text-[0.58rem] tracking-wide text-paper/40 uppercase">Ruta completa</p>
+                    <p className="text-[0.58rem] tracking-wide text-paper/40 uppercase">Inversión</p>
                     <p className="mt-1 font-display text-2xl font-medium">
-                      USD 690{" "}
-                      <span className="text-sm font-normal text-paper/40 line-through">760</span>
+                      USD {course.price}
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-4 py-2 text-xs font-semibold text-forest-deep">
-                    26 horas <ArrowUpRight className="size-3.5" />
+                    {course.hours} horas <ArrowUpRight className="size-3.5" />
                   </span>
                 </div>
               </div>
@@ -151,91 +180,80 @@ export default function CursosPage() {
         </div>
       </section>
 
-      {/* Catálogo */}
-      <section id="catalogo" className="mx-auto w-full max-w-7xl scroll-mt-32 px-5 py-20 lg:px-8 lg:py-24">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-[0.65rem] font-semibold tracking-[0.22em] text-moss uppercase">
-              Catálogo 2026
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-              Elige por competencia, no por catálogo.
-            </h2>
-          </div>
-          <p className="max-w-sm text-xs leading-relaxed text-muted">
-            Todos los cursos incluyen material descargable, ejercicios aplicados y certificado
-            digital.
+      {/* Curso */}
+      <section id="curso" className="mx-auto w-full max-w-7xl scroll-mt-32 px-5 py-20 lg:px-8 lg:py-24">
+        <div className="max-w-2xl">
+          <p className="text-[0.65rem] font-semibold tracking-[0.22em] text-moss uppercase">
+            Programa 2026
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+            Un programa, tres frentes de acción.
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Recorre el ciclo completo: del diseño circular y la medición de emisiones a la gestión
+            de residuos y el reporte de resultados.
           </p>
         </div>
 
-        <div className="mt-10">
-          <CoursesExplorer />
-        </div>
-      </section>
-
-      {/* Rutas */}
-      <section className="border-y border-line bg-cream/40">
-        <div className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
-          <div className="max-w-2xl">
-            <p className="text-[0.65rem] font-semibold tracking-[0.22em] text-moss uppercase">
-              Itinerarios
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-              Rutas de especialización
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Combina cursos con un descuento de ruta y avanza hacia un perfil técnico verificable.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
-            {learningPaths.map((path, index) => (
+        <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {modules.map((module) => (
               <article
-                key={path.title}
+                key={module.n}
                 className="flex flex-col rounded-2xl border border-line bg-paper p-6 transition-shadow hover:shadow-[0_24px_50px_-34px_rgba(19,37,31,0.4)]"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[0.58rem] font-semibold tracking-[0.16em] text-moss uppercase">
-                    {path.tag}
-                  </span>
-                  <span className="font-display text-sm italic text-muted/50">0{index + 1}</span>
-                </div>
-                <h3 className="mt-4 font-display text-2xl font-medium text-ink">{path.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted">{path.description}</p>
-
-                <ul className="mt-5 space-y-2">
-                  {path.courses.map((course) => (
-                    <li key={course} className="flex items-start gap-2 text-xs text-ink-soft">
-                      <Check className="mt-0.5 size-3.5 shrink-0 text-moss" />
-                      {course}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 flex items-center gap-4 border-t border-line pt-4 text-[0.65rem] text-muted">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="size-3.5" /> {path.hours} h
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <BookOpen className="size-3.5" /> {path.courses.length} cursos
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Award className="size-3.5" /> {path.level}
-                  </span>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between">
-                  <p className="font-display text-xl font-medium text-ink">USD {path.price}</p>
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-paper hover:bg-moss"
-                  >
-                    Inscribirme <ArrowUpRight className="size-3.5" />
-                  </button>
-                </div>
+                <span className="font-display text-sm italic text-muted/50">{module.n}</span>
+                <h3 className="mt-3 font-display text-xl font-medium text-ink">
+                  {module.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted">{module.description}</p>
               </article>
             ))}
           </div>
+
+          <aside className="flex flex-col rounded-2xl border border-line bg-forest p-6 text-paper sm:p-7">
+            <p className="text-[0.58rem] font-semibold tracking-[0.16em] text-lime uppercase">
+              Detalles del curso
+            </p>
+            <h3 className="mt-3 font-display text-2xl leading-snug font-medium">
+              {course.title}
+            </h3>
+
+            <ul className="mt-6 space-y-3 border-t border-paper/10 pt-5 text-sm text-paper/85">
+              <li className="flex items-center gap-2.5">
+                <Clock className="size-4 text-lime" /> {course.hours} horas
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Monitor className="size-4 text-lime" /> {course.modality}
+              </li>
+              <li className="flex items-center gap-2.5">
+                <CalendarDays className="size-4 text-lime" /> Inicio {course.start}
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Award className="size-4 text-lime" /> Nivel {course.level}
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Users className="size-4 text-lime" /> {course.seats} cupos
+              </li>
+            </ul>
+
+            <div className="mt-6 border-t border-paper/10 pt-5">
+              <p className="text-[0.58rem] tracking-wide text-paper/40 uppercase">Inversión</p>
+              <p className="mt-1 font-display text-3xl font-medium">USD {course.price}</p>
+            </div>
+
+            <a
+              href="mailto:con.asustentable@uacj.mx?subject=Inscripci%C3%B3n%20curso%20econom%C3%ADa%20circular"
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-forest-deep transition-colors hover:bg-paper"
+            >
+              Inscribirme <ArrowUpRight className="size-4" />
+            </a>
+
+            <p className="mt-4 flex items-start gap-2 text-[0.65rem] leading-relaxed text-paper/55">
+              <Check className="mt-0.5 size-3.5 shrink-0 text-lime" />
+              Incluye material descargable, ejercicios aplicados y certificado digital.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -314,7 +332,7 @@ export default function CursosPage() {
               Preguntas frecuentes
             </p>
             <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-ink">
-              Sobre los cursos
+              Sobre el curso
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               ¿Necesitas algo específico? Escríbenos y te orientamos según tu rol y experiencia.

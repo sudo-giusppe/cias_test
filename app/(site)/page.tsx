@@ -44,7 +44,7 @@ const pillars = [
     description:
       "Capacitación aplicada para profesionales que necesitan convertir la política ambiental en decisiones técnicas.",
     features: ["Ley REP y economía circular", "Análisis de ciclo de vida", "Certificación por curso"],
-    cta: "Explorar catálogo",
+    cta: "Ver curso",
     accent: "bg-cream text-ink",
     iconBg: "bg-[#0fa9d3] text-white",
     featureColor: "text-ink-soft",
