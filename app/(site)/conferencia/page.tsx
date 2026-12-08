@@ -31,6 +31,13 @@ const subnav = [
   { label: "Comités", href: "#comites" },
 ];
 
+const stats = [
+  { value: "6", label: "ediciones realizadas" },
+  { value: "27+", label: "universidades en red" },
+  { value: "10.700", label: "personas vinculadas" },
+  { value: "9", label: "líneas de investigación" },
+];
+
 const dates = [
   { date: "01 jun — 01 sep", year: "2027", label: "Envío de resúmenes", detail: "Plataforma OCS UACJ", state: "active" },
   { date: "15 sep", year: "2027", label: "Aceptación de resúmenes", detail: "Notificación por correo", state: "next" },
@@ -267,6 +274,20 @@ export default function ConferenciaPage() {
         </div>
       </section>
 
+      {/* Stats */}
+      <div className="relative border-b border-line bg-paper/60">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 divide-x divide-line px-5 lg:grid-cols-4 lg:px-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-4 py-7 first:pl-0 sm:px-8 lg:py-8">
+              <p className="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[0.7rem] tracking-wide text-muted">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Sobre */}
       <section id="sobre" className="mx-auto w-full max-w-7xl scroll-mt-32 px-5 py-20 lg:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-[1fr_0.8fr] lg:gap-20">
@@ -291,18 +312,6 @@ export default function ConferenciaPage() {
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
-              {[
-                { value: "2021", label: "Primera edición" },
-                { value: "27+", label: "Universidades" },
-                { value: "6", label: "Ediciones realizadas" },
-              ].map((item) => (
-                <div key={item.label}>
-                  <p className="font-display text-2xl font-medium text-ink">{item.value}</p>
-                  <p className="mt-1 text-[0.65rem] text-muted">{item.label}</p>
-                </div>
-              ))}
-            </div>
           </div>
 
           <div className="rounded-[1.5rem] border border-line bg-cream/50 p-6 sm:p-8">

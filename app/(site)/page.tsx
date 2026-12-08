@@ -12,13 +12,6 @@ import {
   Sparkles,
 } from "lucide-react";
 
-const stats = [
-  { value: "6", label: "ediciones realizadas" },
-  { value: "27+", label: "universidades en red" },
-  { value: "10.700", label: "personas vinculadas" },
-  { value: "9", label: "líneas de investigación" },
-];
-
 const pillars = [
   {
     number: "01",
@@ -171,20 +164,6 @@ export default function HomePage() {
 
           {/* TSL particle logo */}
           <ThreeTslLogo />
-        </div>
-
-        {/* Stats */}
-        <div className="relative border-y border-line bg-cream/60">
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-2 divide-x divide-line px-5 lg:grid-cols-4 lg:px-8">
-            {stats.map((stat) => (
-              <div key={stat.label} className="px-4 py-7 first:pl-0 sm:px-8 lg:py-8">
-                <p className="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-[0.7rem] tracking-wide text-muted">{stat.label}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
