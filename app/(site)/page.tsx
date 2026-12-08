@@ -188,6 +188,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Regional map */}
+      <section className="relative overflow-hidden bg-forest-deep">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(110,171,93,0.14),transparent_45%),radial-gradient(circle_at_85%_75%,rgba(15,169,211,0.1),transparent_40%)]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+          <GlobeAmericas />
+        </div>
+      </section>
+
       {/* Pillars */}
       <section className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -247,17 +258,6 @@ export default function HomePage() {
               </Link>
             );
           })}
-        </div>
-      </section>
-
-      {/* Regional map */}
-      <section className="relative overflow-hidden bg-forest-deep">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(110,171,93,0.14),transparent_45%),radial-gradient(circle_at_85%_75%,rgba(15,169,211,0.1),transparent_40%)]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
-          <GlobeAmericas />
         </div>
       </section>
 
