@@ -119,8 +119,7 @@ export default function ConferenciaPage() {
               <p>
                 Su propósito es fortalecer la cooperación regional y promover investigaciones y
                 soluciones que enfrenten los desafíos ambientales y sociales de América Latina. Desde
-                2024, los trabajos seleccionados se publican en una edición especial de revista
-                indexada en Scopus y SciELO.
+                2025, los trabajos seleccionados se publican en una edición especial de revista Ciencia, Cultura y Tecnología (CULCYT).
               </p>
             </div>
             </TextReveal>
@@ -247,19 +246,6 @@ export default function ConferenciaPage() {
             </Reveal>
           </div>
 
-          <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-[1.5rem] border border-line/70 bg-white/60 px-6 py-5 sm:flex-row sm:items-center">
-            <p className="text-sm leading-[1.7] text-muted">
-              ¿Necesitas el archivo de la convocatoria en PDF? Incluye reglas, líneas y costos.
-            </p>
-            <a
-              href="https://econferencias.uacj.mx/ocs/public/conferences/56/2026/CAS_Convocatoria2026.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-forest hover:text-moss"
-            >
-              <FileText className="size-3.5" /> Convocatoria en PDF <ArrowUpRight className="size-3" />
-            </a>
-          </div>
         </div>
       </section>
 
@@ -280,18 +266,18 @@ export default function ConferenciaPage() {
                 { short: "UACJ", name: "Universidad Autónoma de Ciudad Juárez · México", src: "/brand/uacj.png", width: 139, height: 228 },
                 { short: "UABC", name: "Universidad Autónoma de Baja California · México", src: "/brand/uabc.png", width: 158, height: 233 },
               ].map((org) => (
-                <div key={org.short} className="flex flex-col items-center rounded-xl border border-line/70 bg-white/70 p-4 text-center">
-                  <div className="flex h-16 items-center justify-center">
+                <div key={org.short} className="group flex flex-col items-center rounded-xl border border-line/70 bg-white/70 p-4 text-center">
+                  <div className="flex h-28 items-center justify-center">
                     <Image
                       src={org.src}
                       alt={org.name}
                       width={org.width}
                       height={org.height}
                       loading="eager"
-                      className="max-h-16 w-auto object-contain"
+                      className="max-h-24 w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-110"
                     />
                   </div>
-                  <p className="mt-4 text-2xs leading-snug font-medium text-muted">{org.name}</p>
+                  <p className="mt-3 text-xs leading-snug font-medium text-muted">{org.name}</p>
                 </div>
               ))}
             </div>
