@@ -428,7 +428,7 @@ export function ThreeTslLogo() {
               ref={canvasRef}
               role="button"
               tabIndex={0}
-              aria-label="Pasa el cursor para formar el logo de América Sustentable"
+              aria-label="Logo interactivo de América Sustentable"
               className="block size-full cursor-pointer touch-none"
             />
           </motion.div>
@@ -439,12 +439,6 @@ export function ThreeTslLogo() {
         <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/80 px-4 py-2 text-2xs font-semibold tracking-[0.14em] text-forest uppercase shadow-sm">
           <span className="size-1.5 rounded-full bg-lime-deep" />
           VII CIAS · 20—21 octubre 2027
-        </span>
-        <span className="hidden text-2xs text-muted sm:block">
-          Pasa el cursor para formar el logo
-        </span>
-        <span className="text-2xs text-muted sm:hidden">
-          Mantén presionado para formar el logo
         </span>
       </div>
     </div>

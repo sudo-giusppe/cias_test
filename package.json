@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:develop": "NEXT_PUBLIC_VERCEL_ENV=preview next build",
     "start": "next start"
   },
   "dependencies": {

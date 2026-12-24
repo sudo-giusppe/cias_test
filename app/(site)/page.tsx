@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { GlobeAmericas } from "@/components/globe-americas";
 import { ThreeTslLogo } from "@/components/three-tsl-logo";
+import { showDevelopmentSections } from "@/lib/features";
 import { Reveal, TextReveal } from "@/components/reveal";
 import { ArrowRight, Recycle } from "lucide-react";
 
@@ -39,8 +40,8 @@ export default function HomePage() {
 
             <TextReveal delay={0.12}>
               <p className="mt-8 max-w-xl text-[15px] leading-[1.75] tracking-[-0.01em] text-ink-soft sm:text-base">
-                Una red latinoamericana que conecta investigación, formación y herramientas de
-                gestión para responder a los desafíos ambientales y sociales de la región.
+                Una red latinoamericana que conecta investigación aplicada, formación y herramientas
+                de gestión para responder a los desafíos ambientales y sociales de la región.
               </p>
             </TextReveal>
 
@@ -53,13 +54,15 @@ export default function HomePage() {
                   Explorar la conferencia
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-                <Link
-                  href="/gestion"
-                  className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/50 px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:bg-white"
-                >
-                  <Recycle className="size-4" />
-                  Probar la plataforma
-                </Link>
+                {showDevelopmentSections && (
+                  <Link
+                    href="/gestion"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/50 px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:bg-white"
+                  >
+                    <Recycle className="size-4" />
+                    Probar la plataforma
+                  </Link>
+                )}
               </div>
             </TextReveal>
 
