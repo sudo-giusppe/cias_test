@@ -51,7 +51,7 @@ export function SiteHeader() {
 
             <div className="flex items-center gap-2">
               <Link
-                href="/conferencia#registro"
+                href="/conferencia#fechas"
                 className="hidden flex-col items-center justify-center rounded-full bg-forest px-5 py-2 text-paper transition-all duration-300 hover:-translate-y-0.5 hover:bg-moss sm:inline-flex"
               >
                 <span className="text-sm leading-none font-semibold">Convocatoria</span>
@@ -87,7 +87,7 @@ export function SiteHeader() {
                 ))}
               </nav>
               <Link
-                href="/conferencia#registro"
+                href="/conferencia#fechas"
                 onClick={() => setOpen(false)}
                 className="mt-4 flex flex-col items-center justify-center rounded-full bg-forest px-5 py-3 text-paper"
               >

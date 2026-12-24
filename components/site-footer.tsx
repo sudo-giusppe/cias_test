@@ -16,7 +16,7 @@ const columns = [
   {
     title: "Conferencia",
     links: [
-      { label: "Convocatoria", href: "/conferencia#participacion" },
+      { label: "Convocatoria", href: "/conferencia#fechas" },
       { label: "Fechas clave", href: "/conferencia#fechas" },
       { label: "Líneas temáticas", href: "/conferencia#lineas" },
       { label: "Programa", href: "/conferencia#programa" },
