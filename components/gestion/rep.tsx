@@ -11,7 +11,7 @@ import {
   Recycle,
   RefreshCw,
 } from "lucide-react";
-import { pct, streams } from "@/lib/gestion";
+import { pct, streams, formatNumber } from "@/lib/gestion";
 import {
   Card,
   CardHeader,
@@ -103,10 +103,10 @@ export function RepModule() {
                     <tr key={stream.name} className="transition-colors hover:bg-app-surface">
                       <td className="px-5 py-3.5 text-xs font-medium text-ink">{stream.name}</td>
                       <td className="px-3 py-3.5 text-right text-2xs tabular-nums text-muted">
-                        {stream.target.toLocaleString("es-CL")} t
+                        {formatNumber(stream.target)} t
                       </td>
                       <td className="px-3 py-3.5 text-right text-2xs font-semibold tabular-nums text-ink">
-                        {stream.collected.toLocaleString("es-CL")} t
+                        {formatNumber(stream.collected)} t
                       </td>
                       <td className="px-3 py-3.5">
                         <div className="flex items-center gap-2">
@@ -126,8 +126,8 @@ export function RepModule() {
               <tfoot>
                 <tr className="border-t border-app-line bg-app-surface">
                   <td className="px-5 py-3 text-2xs font-semibold text-ink">Total</td>
-                  <td className="px-3 py-3 text-right text-2xs tabular-nums text-ink">{totalTarget.toLocaleString("es-CL")} t</td>
-                  <td className="px-3 py-3 text-right text-2xs font-semibold tabular-nums text-ink">{totalCollected.toLocaleString("es-CL")} t</td>
+                  <td className="px-3 py-3 text-right text-2xs tabular-nums text-ink">{formatNumber(totalTarget)} t</td>
+                  <td className="px-3 py-3 text-right text-2xs font-semibold tabular-nums text-ink">{formatNumber(totalCollected)} t</td>
                   <td className="px-3 py-3">
                     <div className="flex items-center gap-2">
                       <div className="w-24"><Progress value={globalPct} tone="success" height="h-1" /></div>

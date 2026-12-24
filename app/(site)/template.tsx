@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useHydrationSafeReducedMotion } from "@/lib/use-reduced-motion";
 
 export default function SiteTemplate({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydrationSafeReducedMotion();
 
   return (
     <motion.div

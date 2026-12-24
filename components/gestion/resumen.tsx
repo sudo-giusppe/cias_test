@@ -16,7 +16,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { ModuleId, Stream } from "@/lib/gestion";
-import { monthly, pct, streams } from "@/lib/gestion";
+import { monthly, pct, streams, formatNumber } from "@/lib/gestion";
 import {
   Card,
   CardHeader,
@@ -209,7 +209,7 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
                       <div className="mt-2 flex items-center gap-3">
                         <Progress value={value} tone={streamTone[stream.tone]} />
                         <span className="shrink-0 text-2xs tabular-nums text-muted">
-                          {stream.collected.toLocaleString("es-CL")} / {stream.target.toLocaleString("es-CL")} t
+                          {formatNumber(stream.collected)} / {formatNumber(stream.target)} t
                         </span>
                       </div>
                     </div>

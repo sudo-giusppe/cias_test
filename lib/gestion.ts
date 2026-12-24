@@ -36,3 +36,7 @@ export const monthly = [
 export function pct(collected: number, target: number) {
   return Math.round((collected / target) * 1000) / 10;
 }
+
+export function formatNumber(value: number) {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}

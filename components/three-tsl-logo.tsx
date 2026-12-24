@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useHydrationSafeReducedMotion } from "@/lib/use-reduced-motion";
 import { animate } from "motion";
 import {
   cancelFrame,
@@ -262,7 +263,7 @@ function layoutParticles(
 }
 
 export function ThreeTslLogo() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydrationSafeReducedMotion();
   const [failed, setFailed] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
