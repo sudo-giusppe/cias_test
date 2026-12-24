@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Send } from "lucide-react";
+import { ArrowRight, CheckCircle2, Plus, Send } from "lucide-react";
 
-const inputClass =
-  "mt-1.5 w-full rounded-xl border border-line/70 bg-white/80 px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-moss focus:ring-2 focus:ring-sage/60";
+const baseInputClass =
+  "w-full rounded-xl border border-line/70 bg-white/80 px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-moss focus:ring-2 focus:ring-sage/60";
+const inputClass = `mt-1.5 ${baseInputClass}`;
 
 export function HackathonRegistrationForm() {
   const [sent, setSent] = useState(false);
   const [email, setEmail] = useState("");
+  const [members, setMembers] = useState([
+    { name: "", university: "", country: "" },
+  ]);
 
   if (sent) {
     return (
@@ -97,16 +101,83 @@ export function HackathonRegistrationForm() {
           />
         </label>
 
-        <label className="text-xs font-semibold text-ink-soft sm:col-span-2">
-          Integrantes
-          <textarea
-            required
-            name="members"
-            rows={3}
-            placeholder="Nombre, carrera y universidad de cada integrante"
-            className={`${inputClass} resize-y`}
-          />
-        </label>
+        <div className="sm:col-span-2">
+          <p className="text-xs font-semibold text-ink-soft">Integrantes</p>
+          <div className="mt-1.5 space-y-2">
+            {members.map((member, index) => (
+              <div
+                key={index}
+                className="grid gap-2 sm:grid-cols-[1.3fr_1fr_0.8fr]"
+              >
+                <input
+                  required
+                  name="memberName"
+                  type="text"
+                  value={member.name}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setMembers((current) =>
+                      current.map((item, i) =>
+                        i === index ? { ...item, name: value } : item,
+                      ),
+                    );
+                  }}
+                  placeholder="Nombre"
+                  aria-label={`Nombre del integrante ${index + 1}`}
+                  className={baseInputClass}
+                />
+                <input
+                  required
+                  name="memberUniversity"
+                  type="text"
+                  value={member.university}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setMembers((current) =>
+                      current.map((item, i) =>
+                        i === index ? { ...item, university: value } : item,
+                      ),
+                    );
+                  }}
+                  placeholder="Universidad"
+                  aria-label={`Universidad del integrante ${index + 1}`}
+                  className={baseInputClass}
+                />
+                <input
+                  required
+                  name="memberCountry"
+                  type="text"
+                  value={member.country}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setMembers((current) =>
+                      current.map((item, i) =>
+                        i === index ? { ...item, country: value } : item,
+                      ),
+                    );
+                  }}
+                  placeholder="País"
+                  aria-label={`País del integrante ${index + 1}`}
+                  className={baseInputClass}
+                />
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              setMembers((current) => [
+                ...current,
+                { name: "", university: "", country: "" },
+              ])
+            }
+            disabled={members.length >= 5}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-white px-4 py-2 text-xs font-semibold text-forest transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Plus className="size-3.5" />
+            Agregar integrante ({members.length}/5)
+          </button>
+        </div>
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
