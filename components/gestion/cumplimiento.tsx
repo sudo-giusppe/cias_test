@@ -22,6 +22,7 @@ import {
   PrimaryButton,
   Progress,
   type Tone,
+  useDemoNotify,
 } from "@/components/gestion/ui";
 
 const frameworks = [
@@ -76,6 +77,8 @@ const documents = [
 ];
 
 export function CumplimientoModule() {
+  const notify = useDemoNotify();
+
   return (
     <div className="space-y-5">
       <PageHeader
@@ -104,16 +107,16 @@ export function CumplimientoModule() {
             subtitle="Cumplimiento por estándar"
             action={<Pill tone="success" dot={false}>5 marcos</Pill>}
           />
-          <div className="divide-y divide-[#f3f2e8]">
+          <div className="divide-y divide-app-line-subtle">
             {frameworks.map((framework) => (
               <div key={framework.name} className="px-5 py-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[0.7rem] font-semibold text-ink">{framework.name}</p>
-                    <p className="mt-0.5 text-[0.58rem] text-muted">{framework.scope}</p>
+                    <p className="text-xs font-semibold text-ink">{framework.name}</p>
+                    <p className="mt-0.5 text-2xs text-muted">{framework.scope}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="text-[0.62rem] font-semibold tabular-nums text-ink">{framework.value}%</span>
+                    <span className="text-2xs font-semibold tabular-nums text-ink">{framework.value}%</span>
                     <Pill tone={framework.tone}>{framework.status}</Pill>
                   </div>
                 </div>
@@ -128,16 +131,16 @@ export function CumplimientoModule() {
         <div className="min-w-0 space-y-4">
           <Card>
             <CardHeader title="Calendario de auditoría" subtitle="Próximos 90 días" />
-            <ul className="divide-y divide-[#f3f2e8] px-5">
+            <ul className="divide-y divide-app-line-subtle px-5">
               {audits.map((audit) => (
                 <li key={audit.title} className="flex items-center gap-3 py-3.5">
-                  <div className="flex w-10 shrink-0 flex-col items-center rounded-lg border border-[#e4e4d8] bg-[#fbfaf4] py-1.5">
+                  <div className="flex w-10 shrink-0 flex-col items-center rounded-lg border border-app-line bg-app-surface py-1.5">
                     <span className="font-display text-base leading-none font-semibold text-ink">{audit.day}</span>
-                    <span className="mt-0.5 text-[0.5rem] font-semibold tracking-wide text-muted">{audit.month}</span>
+                    <span className="mt-0.5 text-2xs font-semibold tracking-wide text-muted">{audit.month}</span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[0.68rem] font-medium text-ink">{audit.title}</p>
-                    <p className="mt-0.5 truncate text-[0.58rem] text-muted">{audit.detail}</p>
+                    <p className="truncate text-2xs font-medium text-ink">{audit.title}</p>
+                    <p className="mt-0.5 truncate text-2xs text-muted">{audit.detail}</p>
                   </div>
                   <Pill tone={audit.tone}>{audit.state}</Pill>
                 </li>
@@ -146,17 +149,17 @@ export function CumplimientoModule() {
           </Card>
 
           <Card className="p-5">
-            <p className="text-[0.6rem] font-semibold tracking-[0.12em] text-muted uppercase">Declaración de conformidad</p>
+            <p className="text-2xs font-semibold tracking-[0.12em] text-muted uppercase">Declaración de conformidad</p>
             <div className="mt-3 flex items-center gap-4">
               <div
                 className="relative grid size-16 shrink-0 place-items-center rounded-full"
-                style={{ background: "conic-gradient(#1e4d2b 0 94%, #e8ebe3 94% 100%)" }}
+                style={{ background: "conic-gradient(var(--color-forest) 0 94%, var(--color-app-track) 94% 100%)" }}
               >
                 <div className="grid size-12 place-items-center rounded-full bg-white">
                   <span className="font-display text-sm font-semibold text-ink">94%</span>
                 </div>
               </div>
-              <p className="text-[0.65rem] leading-relaxed text-ink-soft">
+              <p className="text-2xs leading-relaxed text-ink-soft">
                 Sin brechas críticas detectadas. Las 2 no conformidades abiertas tienen plan de acción
                 vigente y responsable asignado.
               </p>
@@ -175,7 +178,7 @@ export function CumplimientoModule() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] text-left">
               <thead>
-                <tr className="border-b border-[#edece2] text-[0.55rem] font-semibold tracking-[0.1em] text-muted uppercase">
+                <tr className="border-b border-app-line-soft text-2xs font-semibold tracking-[0.1em] text-muted uppercase">
                   <th className="px-5 py-2.5 font-semibold">ID</th>
                   <th className="px-3 py-2.5 font-semibold">Hallazgo</th>
                   <th className="px-3 py-2.5 font-semibold">Origen</th>
@@ -184,16 +187,16 @@ export function CumplimientoModule() {
                   <th className="px-5 py-2.5 text-right font-semibold">Estado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f3f2e8]">
+              <tbody className="divide-y divide-app-line-subtle">
                 {nonconformities.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#fbfaf4]">
-                    <td className="px-5 py-3 text-[0.62rem] font-semibold whitespace-nowrap text-muted">{item.id}</td>
-                    <td className="max-w-[16rem] px-3 py-3 text-[0.65rem] leading-snug font-medium text-ink">
+                  <tr key={item.id} className="hover:bg-app-surface">
+                    <td className="px-5 py-3 text-2xs font-semibold whitespace-nowrap text-muted">{item.id}</td>
+                    <td className="max-w-[16rem] px-3 py-3 text-2xs leading-snug font-medium text-ink">
                       {item.finding}
                     </td>
-                    <td className="px-3 py-3 text-[0.6rem] whitespace-nowrap text-muted">{item.origin}</td>
-                    <td className="px-3 py-3 text-[0.6rem] text-ink-soft">{item.owner}</td>
-                    <td className="px-3 py-3 text-[0.6rem] text-muted">{item.due}</td>
+                    <td className="px-3 py-3 text-2xs whitespace-nowrap text-muted">{item.origin}</td>
+                    <td className="px-3 py-3 text-2xs text-ink-soft">{item.owner}</td>
+                    <td className="px-3 py-3 text-2xs text-muted">{item.due}</td>
                     <td className="px-5 py-3 text-right">
                       <Pill tone={item.tone}>{item.status}</Pill>
                     </td>
@@ -202,39 +205,43 @@ export function CumplimientoModule() {
               </tbody>
             </table>
           </div>
-          <div className="flex items-start gap-2 border-t border-[#edece2] px-5 py-3 text-[0.6rem] leading-relaxed text-muted">
-            <FileCheck2 className="mt-0.5 size-3.5 shrink-0 text-[#58724e]" />
+          <div className="flex items-start gap-2 border-t border-app-line-soft px-5 py-3 text-2xs leading-relaxed text-muted">
+            <FileCheck2 className="mt-0.5 size-3.5 shrink-0 text-app-accent" />
             Cada hallazgo requiere evidencia de cierre validada por el responsable del sistema.
           </div>
         </Card>
 
         <Card className="min-w-0">
           <CardHeader title="Expediente documental" subtitle="Documentos clave" />
-          <ul className="divide-y divide-[#f3f2e8]">
+          <ul className="divide-y divide-app-line-subtle">
             {documents.map((doc) => (
               <li key={doc.name} className="flex items-center gap-3 px-5 py-3">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#f6f5ed] text-[#58724e]">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-app-surface-muted text-app-accent">
                   <FileText className="size-3.5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[0.65rem] font-medium text-ink">{doc.name}</p>
-                  <p className="mt-0.5 text-[0.56rem] text-muted">{doc.meta}</p>
+                  <p className="truncate text-2xs font-medium text-ink">{doc.name}</p>
+                  <p className="mt-0.5 text-2xs text-muted">{doc.meta}</p>
                 </div>
                 <Pill tone={doc.tone}>{doc.state}</Pill>
               </li>
             ))}
           </ul>
-          <div className="border-t border-[#edece2] px-5 py-3">
-            <button type="button" className="inline-flex items-center gap-1 text-[0.62rem] font-semibold text-[#2f6b3b] hover:underline">
+          <div className="border-t border-app-line-soft px-5 py-3">
+            <button
+              type="button"
+              onClick={() => notify("Abrir repositorio completo")}
+              className="inline-flex cursor-pointer items-center gap-1 text-2xs font-semibold text-moss hover:underline"
+            >
               Abrir repositorio completo <ArrowUpRight className="size-3" />
             </button>
           </div>
         </Card>
       </div>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#e0e2d6] bg-[#f6f5ed] px-4 py-3 text-[0.62rem] text-ink-soft sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-app-control bg-app-surface-muted px-4 py-3 text-2xs text-ink-soft sm:flex-row sm:items-center">
         <p className="inline-flex items-center gap-2">
-          <CheckCircle2 className="size-3.5 text-[#4a8b52]" />
+          <CheckCircle2 className="size-3.5 text-status-success-bar" />
           Última conciliación normativa: 25 nov 2026 · sin cambios regulatorios pendientes.
         </p>
         <p className="text-muted">Fuente: Diario Oficial y repositorio interno</p>

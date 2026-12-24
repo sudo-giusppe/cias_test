@@ -1,21 +1,34 @@
+"use client";
+
+import { createContext, useContext } from "react";
 import type { LucideIcon } from "lucide-react";
 
 export type Tone = "success" | "warning" | "danger" | "neutral" | "info";
 
+type DemoNotifyFn = (label?: string) => void;
+
+const DemoNotifyContext = createContext<DemoNotifyFn>(() => {});
+
+export const DemoNotifyProvider = DemoNotifyContext.Provider;
+
+export function useDemoNotify() {
+  return useContext(DemoNotifyContext);
+}
+
 const toneStyles: Record<Tone, string> = {
-  success: "bg-[#e4efdf] text-[#2d5f34]",
-  warning: "bg-[#f9ecd4] text-[#7f5418]",
-  danger: "bg-[#f8e4df] text-[#9a3426]",
-  neutral: "bg-[#edeee6] text-[#4b5a51]",
-  info: "bg-[#e0edf2] text-[#1f6a85]",
+  success: "bg-status-success-bg text-status-success",
+  warning: "bg-status-warning-bg text-status-warning",
+  danger: "bg-status-danger-bg text-status-danger",
+  neutral: "bg-status-neutral-bg text-status-neutral",
+  info: "bg-status-info-bg text-status-info",
 };
 
 const dotStyles: Record<Tone, string> = {
-  success: "bg-[#4a8b52]",
-  warning: "bg-[#c18a2f]",
-  danger: "bg-[#c24a38]",
-  neutral: "bg-[#7d8a82]",
-  info: "bg-[#2e8fb0]",
+  success: "bg-status-success-bar",
+  warning: "bg-status-warning-bar",
+  danger: "bg-status-danger-bar",
+  neutral: "bg-status-neutral-bar",
+  info: "bg-status-info-bar",
 };
 
 export function Pill({
@@ -29,7 +42,7 @@ export function Pill({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.6rem] font-semibold ${toneStyles[tone]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-2xs font-semibold ${toneStyles[tone]}`}
     >
       {dot && <span className={`size-1.5 rounded-full ${dotStyles[tone]}`} />}
       {children}
@@ -45,7 +58,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={`rounded-2xl border border-[#e4e4d8] bg-white ${className}`}>
+    <section className={`rounded-2xl border border-app-line bg-white ${className}`}>
       {children}
     </section>
   );
@@ -61,10 +74,10 @@ export function CardHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-[#edece2] px-5 py-4">
+    <div className="flex items-start justify-between gap-4 border-b border-app-line-soft px-5 py-4">
       <div>
         <h2 className="text-sm font-semibold text-ink">{title}</h2>
-        {subtitle && <p className="mt-0.5 text-[0.68rem] text-muted">{subtitle}</p>}
+        {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -81,15 +94,15 @@ export function Progress({
   height?: string;
 }) {
   const colors: Record<Tone, string> = {
-    success: "bg-[#4a8b52]",
-    warning: "bg-[#c18a2f]",
-    danger: "bg-[#c24a38]",
-    neutral: "bg-[#7d8a82]",
-    info: "bg-[#2e8fb0]",
+    success: "bg-status-success-bar",
+    warning: "bg-status-warning-bar",
+    danger: "bg-status-danger-bar",
+    neutral: "bg-status-neutral-bar",
+    info: "bg-status-info-bar",
   };
   const clamped = Math.max(0, Math.min(100, value));
   return (
-    <div className={`w-full overflow-hidden rounded-full bg-[#eff0e6] ${height}`}>
+    <div className={`w-full overflow-hidden rounded-full bg-app-track ${height}`}>
       <div
         className={`h-full rounded-full ${colors[tone]}`}
         style={{ width: `${clamped}%` }}
@@ -122,7 +135,7 @@ export function Kpi({
   return (
     <Card className="p-5">
       <div className="flex items-start justify-between">
-        <p className="text-[0.63rem] font-semibold tracking-[0.1em] text-muted uppercase">{label}</p>
+        <p className="text-2xs font-semibold tracking-[0.08em] text-muted uppercase">{label}</p>
         <span className={`grid size-8 place-items-center rounded-lg ${toneStyles[tone]}`}>
           <Icon className="size-4" />
         </span>
@@ -134,11 +147,13 @@ export function Kpi({
         {unit && <span className="pb-0.5 text-xs font-medium text-muted">{unit}</span>}
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <p className="text-[0.65rem] leading-snug text-muted">{hint}</p>
+        <p className="text-xs leading-snug text-muted">{hint}</p>
         {trend && (
           <span
-            className={`shrink-0 rounded-full px-2 py-0.5 text-[0.58rem] font-semibold ${
-              tone === "danger" ? "bg-[#f8e4df] text-[#9a3426]" : "bg-[#e4efdf] text-[#2d5f34]"
+            className={`shrink-0 rounded-full px-2 py-0.5 text-2xs font-semibold ${
+              tone === "danger"
+                ? "bg-status-danger-bg text-status-danger"
+                : "bg-status-success-bg text-status-success"
             }`}
           >
             {trend}
@@ -163,7 +178,7 @@ export function PageHeader({
   return (
     <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
       <div>
-        <p className="text-[0.6rem] font-semibold tracking-[0.16em] text-[#58724e] uppercase">
+        <p className="text-2xs font-semibold tracking-[0.14em] text-app-accent uppercase">
           {eyebrow}
         </p>
         <h1 className="mt-1.5 font-display text-[1.9rem] leading-tight font-medium tracking-tight text-ink">
@@ -185,11 +200,14 @@ export function GhostButton({
   onClick?: () => void;
   icon?: LucideIcon;
 }) {
+  const notify = useDemoNotify();
+  const label = typeof children === "string" ? children : undefined;
+
   return (
     <button
       type="button"
-      onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-[#e0e2d6] bg-white px-3 py-2 text-xs font-semibold text-ink-soft transition-colors hover:border-[#bcc5b4] hover:text-ink"
+      onClick={onClick ?? (() => notify(label))}
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-app-control bg-white px-3 py-2 text-xs font-semibold text-ink-soft transition-colors hover:border-app-control-strong hover:text-ink"
     >
       {Icon && <Icon className="size-3.5" />}
       {children}
@@ -206,11 +224,14 @@ export function PrimaryButton({
   onClick?: () => void;
   icon?: LucideIcon;
 }) {
+  const notify = useDemoNotify();
+  const label = typeof children === "string" ? children : undefined;
+
   return (
     <button
       type="button"
-      onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:bg-moss"
+      onClick={onClick ?? (() => notify(label))}
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-forest px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:bg-moss"
     >
       {Icon && <Icon className="size-3.5" />}
       {children}

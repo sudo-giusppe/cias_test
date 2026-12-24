@@ -25,8 +25,8 @@ export function Logo({ tone = "light", compact = false }: LogoProps) {
           América Sustentable
         </span>
         {!compact && (
-          <span className={`mt-1 text-[0.56rem] leading-none font-semibold tracking-[0.26em] uppercase ${sub}`}>
-            Red académica latinoamericana
+          <span className={`mt-1 text-2xs leading-none font-semibold tracking-[0.14em] ${sub}`}>
+            Desde 2021
           </span>
         )}
       </span>

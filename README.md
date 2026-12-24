@@ -8,7 +8,7 @@ Mockup navegable en **TypeScript** para la red académica América Sustentable. 
 | --- | --- |
 | `/` | Home institucional: propuesta de valor, tres pilares, red y actualidad. |
 | `/conferencia` | VII CIAS 2027: convocatoria, fechas, líneas temáticas, sedes, cuotas, programa, comités y FAQ. |
-| `/cursos` | Catálogo filtrable de capacitación, rutas de especialización y formación in-company. |
+| `/cursos` | Programa único de capacitación aplicada en economía circular, cambio climático y gestión de residuos. |
 | `/gestion` | Software de gestión sustentable alineado a Ley REP. |
 
 Dentro de `/gestion`, cada módulo tiene deep link por hash:

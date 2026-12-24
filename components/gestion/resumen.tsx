@@ -26,6 +26,7 @@ import {
   Pill,
   PrimaryButton,
   Progress,
+  useDemoNotify,
 } from "@/components/gestion/ui";
 
 const tasks = [
@@ -76,6 +77,7 @@ const streamTone: Record<Stream["tone"], "success" | "warning" | "danger"> = {
 };
 
 export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => void }) {
+  const notify = useDemoNotify();
   const maxMonthly = Math.max(...monthly.map((item) => item.value));
 
   return (
@@ -138,41 +140,41 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
               title="Valorización mensual"
               subtitle="Toneladas declaradas por flujo prioritario · 2026"
               action={
-                <div className="flex items-center gap-3 text-[0.6rem] text-muted">
+                <div className="flex items-center gap-3 text-2xs text-muted">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="size-2 rounded-sm bg-forest" /> 2026
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="size-2 rounded-sm bg-[#ded7c4]" /> Meta
+                    <span className="size-2 rounded-sm bg-app-chart-meta" /> Meta
                   </span>
                 </div>
               }
             />
             <div className="px-5 pt-5 pb-4">
-              <div className="flex items-center gap-2 text-[0.65rem] text-muted">
-                <TrendingUp className="size-3.5 text-[#4a8b52]" />
-                <span className="font-semibold text-[#2d5f34]">+12%</span> vs. 2025 · 3.041 t
+              <div className="flex items-center gap-2 text-2xs text-muted">
+                <TrendingUp className="size-3.5 text-status-success-bar" />
+                <span className="font-semibold text-status-success">+12%</span> vs. 2025 · 3.041 t
                 valorizadas
               </div>
 
               <div className="relative mt-6 flex h-40 items-end gap-1.5 sm:gap-2.5">
-                <div className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-[#e8e8dd]" />
-                <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-[#eff0e6]" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-app-chart-line" />
+                <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-app-track" />
                 {monthly.map((item, index) => {
                   const isLatest = index === monthly.length - 2;
                   return (
                     <div key={item.month} className="group relative flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                      <span className="pointer-events-none absolute -top-5 hidden text-[0.58rem] font-semibold text-ink group-hover:block">
+                      <span className="pointer-events-none absolute -top-5 hidden text-2xs font-semibold text-ink group-hover:block">
                         {item.value} t
                       </span>
                       <div
                         className={`w-full rounded-t-[3px] transition-colors ${
-                          isLatest ? "bg-forest" : "bg-[#cfdac7] group-hover:bg-moss"
+                          isLatest ? "bg-forest" : "bg-app-chart-soft group-hover:bg-moss"
                         }`}
                         style={{ height: `${Math.round((item.value / maxMonthly) * 100)}%` }}
                         title={`${item.month}: ${item.value} t`}
                       />
-                      <span className="text-[0.55rem] text-muted">{item.month}</span>
+                      <span className="text-2xs text-muted">{item.month}</span>
                     </div>
                   );
                 })}
@@ -188,13 +190,13 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
                 <button
                   type="button"
                   onClick={() => onNavigate("rep")}
-                  className="inline-flex items-center gap-1 text-[0.65rem] font-semibold text-[#2f6b3b] hover:underline"
+                  className="inline-flex items-center gap-1 text-2xs font-semibold text-moss hover:underline"
                 >
                   Ver módulo REP <ArrowRight className="size-3" />
                 </button>
               }
             />
-            <div className="divide-y divide-[#f1f0e6]">
+            <div className="divide-y divide-app-line-subtle">
               {streams.slice(0, 4).map((stream) => {
                 const value = pct(stream.collected, stream.target);
                 return (
@@ -202,11 +204,11 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
                     <div className="min-w-0">
                       <div className="flex items-center justify-between gap-3">
                         <p className="truncate text-xs font-medium text-ink">{stream.name}</p>
-                        <span className="shrink-0 text-[0.65rem] font-semibold text-ink">{value}%</span>
+                        <span className="shrink-0 text-2xs font-semibold text-ink">{value}%</span>
                       </div>
                       <div className="mt-2 flex items-center gap-3">
                         <Progress value={value} tone={streamTone[stream.tone]} />
-                        <span className="shrink-0 text-[0.6rem] tabular-nums text-muted">
+                        <span className="shrink-0 text-2xs tabular-nums text-muted">
                           {stream.collected.toLocaleString("es-CL")} / {stream.target.toLocaleString("es-CL")} t
                         </span>
                       </div>
@@ -224,17 +226,17 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
               subtitle="Semana del 30 de noviembre"
               action={<GhostButton>Ver todas</GhostButton>}
             />
-            <ul className="divide-y divide-[#f1f0e6]">
+            <ul className="divide-y divide-app-line-subtle">
               {tasks.map((task) => (
                 <li key={task.title} className="flex items-center gap-3 px-5 py-3">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full border border-[#cdd5ca] text-transparent">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full border border-app-control text-transparent">
                     <CheckCircle2 className="size-3" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-medium text-ink">{task.title}</p>
-                    <p className="mt-0.5 text-[0.6rem] text-muted">{task.area}</p>
+                    <p className="mt-0.5 text-2xs text-muted">{task.area}</p>
                   </div>
-                  <span className="text-[0.6rem] tabular-nums text-muted">{task.due}</span>
+                  <span className="text-2xs tabular-nums text-muted">{task.due}</span>
                   <Pill tone={task.priority === "Alta" ? "danger" : "neutral"} dot={false}>
                     {task.priority}
                   </Pill>
@@ -249,19 +251,19 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
             <CardHeader
               title="Alertas"
               subtitle="3 requieren atención"
-              action={<span className="grid size-5 place-items-center rounded-full bg-[#f8e4df] text-[0.6rem] font-bold text-[#9a3426]">3</span>}
+              action={<span className="grid size-5 place-items-center rounded-full bg-status-danger-bg text-2xs font-bold text-status-danger">3</span>}
             />
-            <ul className="divide-y divide-[#f1f0e6]">
+            <ul className="divide-y divide-app-line-subtle">
               {alerts.map((alert) => (
                 <li key={alert.title} className="px-5 py-4">
                   <div className="flex gap-3">
                     <span
                       className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg ${
                         alert.tone === "danger"
-                          ? "bg-[#f8e4df] text-[#9a3426]"
+                          ? "bg-status-danger-bg text-status-danger"
                           : alert.tone === "warning"
-                            ? "bg-[#f9ecd4] text-[#7f5418]"
-                            : "bg-[#e0edf2] text-[#1f6a85]"
+                            ? "bg-status-warning-bg text-status-warning"
+                            : "bg-status-info-bg text-status-info"
                       }`}
                     >
                       {alert.tone === "info" ? (
@@ -272,8 +274,12 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
                     </span>
                     <div>
                       <p className="text-xs font-semibold text-ink">{alert.title}</p>
-                      <p className="mt-1 text-[0.65rem] leading-relaxed text-muted">{alert.detail}</p>
-                      <button type="button" className="mt-2 text-[0.62rem] font-semibold text-[#2f6b3b] hover:underline">
+                      <p className="mt-1 text-2xs leading-relaxed text-muted">{alert.detail}</p>
+                      <button
+                        type="button"
+                        onClick={() => notify(alert.action)}
+                        className="mt-2 cursor-pointer text-2xs font-semibold text-moss hover:underline"
+                      >
                         {alert.action}
                       </button>
                     </div>
@@ -287,18 +293,18 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
             <CardHeader title="Próximos hitos" subtitle="Diciembre 2026" />
             <ul className="px-5 py-2">
               {milestones.map((item, index) => (
-                <li key={item.label} className="flex items-center gap-3 border-b border-[#f1f0e6] py-3 last:border-0">
-                  <div className="flex w-10 shrink-0 flex-col items-center rounded-lg bg-[#f6f5ed] py-1.5">
+                <li key={item.label} className="flex items-center gap-3 border-b border-app-line-subtle py-3 last:border-0">
+                  <div className="flex w-10 shrink-0 flex-col items-center rounded-lg bg-app-surface-muted py-1.5">
                     <span className="font-display text-base leading-none font-semibold text-ink">{item.day}</span>
-                    <span className="mt-0.5 text-[0.5rem] font-semibold tracking-wide text-muted">{item.month}</span>
+                    <span className="mt-0.5 text-2xs font-semibold tracking-wide text-muted">{item.month}</span>
                   </div>
                   <div className="flex-1">
-                    <p className="text-[0.68rem] font-medium text-ink">{item.label}</p>
-                    <p className="mt-0.5 text-[0.58rem] text-muted">
+                    <p className="text-2xs font-medium text-ink">{item.label}</p>
+                    <p className="mt-0.5 text-2xs text-muted">
                       {index === 0 ? "Presencial · Sala de concejo" : index === 1 ? "Cierre de período" : "Auditoría externa"}
                     </p>
                   </div>
-                  <ArrowRight className="size-3.5 text-[#c6ccbb]" />
+                  <ArrowRight className="size-3.5 text-app-line-strong" />
                 </li>
               ))}
             </ul>
@@ -315,10 +321,10 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
                   className="group block w-full text-left"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[0.68rem] font-medium text-ink-soft group-hover:text-ink">
+                    <span className="text-2xs font-medium text-ink-soft group-hover:text-ink">
                       {item.label}
                     </span>
-                    <span className="text-[0.62rem] font-semibold text-ink">{item.value}%</span>
+                    <span className="text-2xs font-semibold text-ink">{item.value}%</span>
                   </div>
                   <div className="mt-1.5">
                     <Progress value={item.value} tone={item.value >= 80 ? "success" : "warning"} height="h-1" />
@@ -326,14 +332,14 @@ export function ResumenModule({ onNavigate }: { onNavigate: (id: ModuleId) => vo
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2 border-t border-[#edece2] px-5 py-3 text-[0.6rem] text-muted">
-              <Leaf className="size-3 text-[#4a8b52]" />
+            <div className="flex items-center gap-2 border-t border-app-line-soft px-5 py-3 text-2xs text-muted">
+              <Leaf className="size-3 text-status-success-bar" />
               Actualizado hace 12 min · fuente SIG
             </div>
           </Card>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#e0e2d6] bg-[#f6f5ed] px-4 py-3 text-[0.62rem] leading-relaxed text-ink-soft">
-            <TrendingDown className="mt-0.5 size-3.5 shrink-0 text-[#2f6b3b]" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-app-control bg-app-surface-muted px-4 py-3 text-2xs leading-relaxed text-ink-soft">
+            <TrendingDown className="mt-0.5 size-3.5 shrink-0 text-moss" />
             <p>
               El riesgo residual bajó 0,8 puntos tras cerrar 6 controles del plan de mitigación.
             </p>

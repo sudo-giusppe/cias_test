@@ -19,6 +19,7 @@ import {
   PageHeader,
   Pill,
   PrimaryButton,
+  useDemoNotify,
 } from "@/components/gestion/ui";
 
 type Product = {
@@ -96,11 +97,17 @@ const products: Product[] = [
   },
 ];
 
-const stageColors = ["#1e4d2b", "#4a8b52", "#a9c99b", "#f2c94c"];
+const stageColors = [
+  "var(--color-forest)",
+  "var(--color-status-success-bar)",
+  "var(--color-leaf)",
+  "var(--color-lime)",
+];
 
 const flow = ["Materia prima", "Conversión", "Distribución", "Uso", "Fin de vida"];
 
 export function LcaModule() {
+  const notify = useDemoNotify();
   const [productId, setProductId] = useState(products[0].id);
   const product = products.find((item) => item.id === productId) ?? products[0];
   const fmt = (value: number) => value.toFixed(2).replace(".", ",");
@@ -126,11 +133,11 @@ export function LcaModule() {
 
       <Card className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[0.6rem] font-semibold tracking-[0.1em] text-muted uppercase">Producto analizado</span>
+          <span className="text-2xs font-semibold tracking-[0.1em] text-muted uppercase">Producto analizado</span>
           <select
             value={productId}
             onChange={(event) => setProductId(event.target.value)}
-            className="rounded-lg border border-[#e0e2d6] bg-white px-3 py-2 text-xs font-medium text-ink focus:border-[#2f6b3b] focus:outline-none"
+            className="rounded-lg border border-app-control bg-white px-3 py-2 text-xs font-medium text-ink focus:border-moss focus:outline-none"
             aria-label="Seleccionar producto"
           >
             {products.map((item) => (
@@ -140,12 +147,12 @@ export function LcaModule() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Pill tone="success" dot={false}>Modelo verificado</Pill>
-          <span className="text-[0.6rem] text-muted">Unidad funcional: {product.functionalUnit}</span>
+          <span className="text-2xs text-muted">Unidad funcional: {product.functionalUnit}</span>
         </div>
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi label="Huella de carbono" value={String(product.gwp).replace(".", ",")} unit="kg CO₂e" hint="Por unidad funcional" trend="-8%" tone="success" icon={Cloud} />
+        <Kpi label="Huella de carbono" value={fmt(product.gwp)} unit="kg CO₂e" hint="Por unidad funcional" trend="-8%" tone="success" icon={Cloud} />
         <Kpi label="Huella hídrica" value={String(product.water).replace(".", ",")} unit="L" hint="Consumo neto de agua" trend="-3%" tone="info" icon={Droplets} />
         <Kpi label="Energía incorporada" value={String(product.energy).replace(".", ",")} unit="MJ" hint="Demanda acumulada" tone="warning" icon={Zap} />
         <Kpi label="Reciclabilidad" value={String(product.recyclable)} unit="%" hint="Índice de diseño circular" trend="+5 pts" tone="success" icon={RefreshCw} />
@@ -162,14 +169,14 @@ export function LcaModule() {
             <div className="space-y-4 px-5 py-5">
               {product.stages.map((stage, index) => (
                 <div key={stage.name}>
-                  <div className="flex items-center justify-between text-[0.68rem]">
+                  <div className="flex items-center justify-between text-2xs">
                     <span className="flex items-center gap-2 font-medium text-ink">
                       <span className="size-2 rounded-sm" style={{ backgroundColor: stageColors[index] }} />
                       {stage.name}
                     </span>
                     <span className="font-semibold tabular-nums text-ink">{stage.share}%</span>
                   </div>
-                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#eff0e6]">
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-app-track">
                     <div
                       className="h-full rounded-full"
                       style={{ width: `${stage.share}%`, backgroundColor: stageColors[index] }}
@@ -178,8 +185,8 @@ export function LcaModule() {
                 </div>
               ))}
             </div>
-            <div className="flex items-start gap-2 border-t border-[#edece2] px-5 py-3 text-[0.6rem] leading-relaxed text-muted">
-              <Layers className="mt-0.5 size-3.5 shrink-0 text-[#58724e]" />
+            <div className="flex items-start gap-2 border-t border-app-line-soft px-5 py-3 text-2xs leading-relaxed text-muted">
+              <Layers className="mt-0.5 size-3.5 shrink-0 text-app-accent" />
               Materia prima concentra {product.stages[0].share}% del impacto. La etapa de uso se excluye
               por no presentar consumo energético relevante.
             </div>
@@ -194,17 +201,17 @@ export function LcaModule() {
                     <div
                       className={`flex-1 rounded-xl border px-3 py-3 text-center ${
                         index === 0
-                          ? "border-[#1e4d2b] bg-[#1e4d2b] text-paper"
-                          : "border-[#e4e4d8] bg-[#fbfaf4] text-ink-soft"
+                          ? "border-forest bg-forest text-paper"
+                          : "border-app-line bg-app-surface text-ink-soft"
                       }`}
                     >
-                      <p className="text-[0.55rem] font-semibold tracking-wider uppercase opacity-60">
+                      <p className="text-2xs font-semibold tracking-wider uppercase opacity-60">
                         Etapa {index + 1}
                       </p>
-                      <p className="mt-1 text-[0.68rem] font-medium">{step}</p>
+                      <p className="mt-1 text-2xs font-medium">{step}</p>
                     </div>
                     {index < flow.length - 1 && (
-                      <ArrowRight className="mx-1 size-2.5 shrink-0 text-[#c6ccbb]" />
+                      <ArrowRight className="mx-1 size-2.5 shrink-0 text-app-line-strong" />
                     )}
                   </div>
                 ))}
@@ -223,20 +230,20 @@ export function LcaModule() {
                 const value = product.gwp * scenario.factor;
                 return (
                   <div key={scenario.name}>
-                    <div className="flex items-center justify-between text-[0.68rem]">
+                    <div className="flex items-center justify-between text-2xs">
                       <span className="font-medium text-ink">{scenario.name}</span>
                       <span className="text-muted">
                         <span className="font-semibold text-ink">{fmt(value)}</span> kg CO₂e
                       </span>
                     </div>
                     <div className="mt-1.5 flex items-center gap-2">
-                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#eff0e6]">
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-app-track">
                         <div
-                          className={`h-full rounded-full ${index === 0 ? "bg-[#a9c99b]" : index === 1 ? "bg-[#4a8b52]" : "bg-[#1e4d2b]"}`}
+                          className={`h-full rounded-full ${index === 0 ? "bg-status-success-bar/50" : index === 1 ? "bg-status-success-bar" : "bg-forest"}`}
                           style={{ width: `${Math.round(scenario.factor * 100)}%` }}
                         />
                       </div>
-                      <span className="w-16 shrink-0 text-right text-[0.56rem] text-muted">{scenario.note}</span>
+                      <span className="w-16 shrink-0 text-right text-2xs text-muted">{scenario.note}</span>
                     </div>
                   </div>
                 );
@@ -263,14 +270,14 @@ export function LcaModule() {
                 <div className="grid size-[6.9rem] place-items-center rounded-full bg-white">
                   <div className="text-center">
                     <p className="font-display text-3xl leading-none font-medium text-ink">{fmt(product.gwp)}</p>
-                    <p className="mt-1 text-[0.55rem] tracking-wide text-muted uppercase">kg CO₂e</p>
+                    <p className="mt-1 text-2xs tracking-wide text-muted uppercase">kg CO₂e</p>
                   </div>
                 </div>
               </div>
 
               <ul className="mt-6 w-full space-y-2">
                 {product.stages.map((stage, index) => (
-                  <li key={stage.name} className="flex items-center justify-between text-[0.65rem]">
+                  <li key={stage.name} className="flex items-center justify-between text-2xs">
                     <span className="flex items-center gap-2 text-ink-soft">
                       <span className="size-2 rounded-sm" style={{ backgroundColor: stageColors[index] }} />
                       {stage.name}
@@ -288,19 +295,23 @@ export function LcaModule() {
               subtitle="Hotspots priorizados"
               action={<Pill tone="warning" dot={false}>3 acciones</Pill>}
             />
-            <ul className="divide-y divide-[#f3f2e8]">
+            <ul className="divide-y divide-app-line-subtle">
               {product.hotspots.map((hotspot) => (
                 <li key={hotspot.name} className="px-5 py-3.5">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-[0.68rem] font-medium text-ink">{hotspot.name}</p>
-                    <span className="text-[0.62rem] font-semibold text-ink">{hotspot.share}%</span>
+                    <p className="text-2xs font-medium text-ink">{hotspot.name}</p>
+                    <span className="text-2xs font-semibold text-ink">{hotspot.share}%</span>
                   </div>
-                  <p className="mt-1 text-[0.6rem] leading-relaxed text-muted">{hotspot.note}</p>
+                  <p className="mt-1 text-2xs leading-relaxed text-muted">{hotspot.note}</p>
                 </li>
               ))}
             </ul>
-            <div className="border-t border-[#edece2] px-5 py-3">
-              <button type="button" className="inline-flex items-center gap-1 text-[0.62rem] font-semibold text-[#2f6b3b] hover:underline">
+            <div className="border-t border-app-line-soft px-5 py-3">
+              <button
+                type="button"
+                onClick={() => notify("Generar plan de ecodiseño")}
+                className="inline-flex cursor-pointer items-center gap-1 text-2xs font-semibold text-moss hover:underline"
+              >
                 Generar plan de ecodiseño <ArrowUpRight className="size-3" />
               </button>
             </div>
@@ -308,9 +319,9 @@ export function LcaModule() {
         </div>
       </div>
 
-      <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#e0e2d6] bg-[#f6f5ed] px-4 py-3 text-[0.62rem] text-ink-soft sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-app-control bg-app-surface-muted px-4 py-3 text-2xs text-ink-soft sm:flex-row sm:items-center">
         <p className="inline-flex items-center gap-2">
-          <RefreshCw className="size-3.5 text-[#2f6b3b]" />
+          <RefreshCw className="size-3.5 text-moss" />
           Sincronizado con openLCA 2.0 · última actualización 28 nov 2026, 18:42
         </p>
         <p className="text-muted">Corte de datos: 1 unidad funcional · ecoinvent 3.10</p>

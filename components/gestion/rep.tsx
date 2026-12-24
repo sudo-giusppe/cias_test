@@ -22,6 +22,7 @@ import {
   PrimaryButton,
   Progress,
   type Tone,
+  useDemoNotify,
 } from "@/components/gestion/ui";
 
 const toneByStatus: Record<string, Tone> = {
@@ -45,6 +46,7 @@ const docs = [
 ];
 
 export function RepModule() {
+  const notify = useDemoNotify();
   const totalTarget = streams.reduce((acc, stream) => acc + stream.target, 0);
   const totalCollected = streams.reduce((acc, stream) => acc + stream.collected, 0);
   const globalPct = pct(totalCollected, totalTarget);
@@ -76,17 +78,17 @@ export function RepModule() {
             title="Flujos prioritarios"
             subtitle="Avance contra meta anual · toneladas"
             action={
-              <div className="flex items-center gap-2 text-[0.6rem] text-muted">
-                <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-[#4a8b52]" /> Al día</span>
-                <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-[#c18a2f]" /> En curso</span>
-                <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-[#c24a38]" /> En riesgo</span>
+              <div className="flex items-center gap-2 text-2xs text-muted">
+                <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-status-success-bar" /> Al día</span>
+                <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-status-warning-bar" /> En curso</span>
+                <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-status-danger-bar" /> En riesgo</span>
               </div>
             }
           />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left">
               <thead>
-                <tr className="border-b border-[#edece2] text-[0.58rem] font-semibold tracking-[0.1em] text-muted uppercase">
+                <tr className="border-b border-app-line-soft text-2xs font-semibold tracking-[0.1em] text-muted uppercase">
                   <th className="px-5 py-2.5 font-semibold">Flujo</th>
                   <th className="px-3 py-2.5 text-right font-semibold">Meta</th>
                   <th className="px-3 py-2.5 text-right font-semibold">Valorizado</th>
@@ -94,16 +96,16 @@ export function RepModule() {
                   <th className="px-5 py-2.5 text-right font-semibold">Estado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f3f2e8]">
+              <tbody className="divide-y divide-app-line-subtle">
                 {streams.map((stream) => {
                   const value = pct(stream.collected, stream.target);
                   return (
-                    <tr key={stream.name} className="transition-colors hover:bg-[#fbfaf4]">
+                    <tr key={stream.name} className="transition-colors hover:bg-app-surface">
                       <td className="px-5 py-3.5 text-xs font-medium text-ink">{stream.name}</td>
-                      <td className="px-3 py-3.5 text-right text-[0.68rem] tabular-nums text-muted">
+                      <td className="px-3 py-3.5 text-right text-2xs tabular-nums text-muted">
                         {stream.target.toLocaleString("es-CL")} t
                       </td>
-                      <td className="px-3 py-3.5 text-right text-[0.68rem] font-semibold tabular-nums text-ink">
+                      <td className="px-3 py-3.5 text-right text-2xs font-semibold tabular-nums text-ink">
                         {stream.collected.toLocaleString("es-CL")} t
                       </td>
                       <td className="px-3 py-3.5">
@@ -111,7 +113,7 @@ export function RepModule() {
                           <div className="w-24">
                             <Progress value={value} tone={toneByStatus[stream.status]} height="h-1" />
                           </div>
-                          <span className="text-[0.62rem] font-semibold tabular-nums text-ink-soft">{value}%</span>
+                          <span className="text-2xs font-semibold tabular-nums text-ink-soft">{value}%</span>
                         </div>
                       </td>
                       <td className="px-5 py-3.5 text-right">
@@ -122,14 +124,14 @@ export function RepModule() {
                 })}
               </tbody>
               <tfoot>
-                <tr className="border-t border-[#e4e4d8] bg-[#fbfaf4]">
-                  <td className="px-5 py-3 text-[0.65rem] font-semibold text-ink">Total</td>
-                  <td className="px-3 py-3 text-right text-[0.68rem] tabular-nums text-ink">{totalTarget.toLocaleString("es-CL")} t</td>
-                  <td className="px-3 py-3 text-right text-[0.68rem] font-semibold tabular-nums text-ink">{totalCollected.toLocaleString("es-CL")} t</td>
+                <tr className="border-t border-app-line bg-app-surface">
+                  <td className="px-5 py-3 text-2xs font-semibold text-ink">Total</td>
+                  <td className="px-3 py-3 text-right text-2xs tabular-nums text-ink">{totalTarget.toLocaleString("es-CL")} t</td>
+                  <td className="px-3 py-3 text-right text-2xs font-semibold tabular-nums text-ink">{totalCollected.toLocaleString("es-CL")} t</td>
                   <td className="px-3 py-3">
                     <div className="flex items-center gap-2">
                       <div className="w-24"><Progress value={globalPct} tone="success" height="h-1" /></div>
-                      <span className="text-[0.62rem] font-semibold text-ink">{globalPct}%</span>
+                      <span className="text-2xs font-semibold text-ink">{globalPct}%</span>
                     </div>
                   </td>
                   <td className="px-5 py-3" />
@@ -137,8 +139,8 @@ export function RepModule() {
               </tfoot>
             </table>
           </div>
-          <div className="flex items-start gap-2.5 border-t border-[#edece2] px-5 py-3.5 text-[0.62rem] leading-relaxed text-muted">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-[#c24a38]" />
+          <div className="flex items-start gap-2.5 border-t border-app-line-soft px-5 py-3.5 text-2xs leading-relaxed text-muted">
+            <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-status-danger-bar" />
             RAEE requiere 112 t adicionales para cerrar la brecha. El sistema alerta 90 días antes del
             cierre reglamentario.
           </div>
@@ -148,7 +150,7 @@ export function RepModule() {
           <Card className="p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[0.62rem] font-semibold tracking-[0.1em] text-muted uppercase">Cierre anual</p>
+                <p className="text-2xs font-semibold tracking-[0.1em] text-muted uppercase">Cierre anual</p>
                 <p className="mt-1 text-xs text-ink-soft">Meta global ponderada</p>
               </div>
               <Pill tone="success">En curso</Pill>
@@ -157,17 +159,17 @@ export function RepModule() {
               <div
                 className="relative grid size-28 shrink-0 place-items-center rounded-full"
                 style={{
-                  background: `conic-gradient(#1e4d2b 0 ${globalPct}%, #e8ebe3 ${globalPct}% 100%)`,
+                  background: `conic-gradient(var(--color-forest) 0 ${globalPct}%, var(--color-app-track) ${globalPct}% 100%)`,
                 }}
               >
                 <div className="grid size-[5.1rem] place-items-center rounded-full bg-white">
                   <div className="text-center">
                     <p className="font-display text-2xl leading-none font-medium text-ink">{globalPct}%</p>
-                    <p className="mt-0.5 text-[0.55rem] text-muted">cumplido</p>
+                    <p className="mt-0.5 text-2xs text-muted">cumplido</p>
                   </div>
                 </div>
               </div>
-              <div className="space-y-2.5 text-[0.68rem]">
+              <div className="space-y-2.5 text-2xs">
                 <div>
                   <p className="text-muted">Días restantes</p>
                   <p className="font-semibold text-ink">31 días</p>
@@ -178,7 +180,7 @@ export function RepModule() {
                 </div>
                 <div>
                   <p className="text-muted">Flujos en riesgo</p>
-                  <p className="font-semibold text-[#c24a38]">1 de 6</p>
+                  <p className="font-semibold text-status-danger-bar">1 de 6</p>
                 </div>
               </div>
             </div>
@@ -186,7 +188,7 @@ export function RepModule() {
 
           <Card>
             <CardHeader title="Obligaciones del período" subtitle="Ley 20.920 y normativa asociada" />
-            <ul className="divide-y divide-[#f3f2e8]">
+            <ul className="divide-y divide-app-line-subtle">
               {obligations.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -194,21 +196,21 @@ export function RepModule() {
                     <span
                       className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full ${
                         item.tone === "success"
-                          ? "bg-[#e4efdf] text-[#2d5f34]"
+                          ? "bg-status-success-bg text-status-success"
                           : item.tone === "danger"
-                            ? "bg-[#f8e4df] text-[#9a3426]"
+                            ? "bg-status-danger-bg text-status-danger"
                             : item.tone === "warning"
-                              ? "bg-[#f9ecd4] text-[#7f5418]"
-                              : "bg-[#e0edf2] text-[#1f6a85]"
+                              ? "bg-status-warning-bg text-status-warning"
+                              : "bg-status-info-bg text-status-info"
                       }`}
                     >
                       <Icon className="size-3" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[0.68rem] font-medium text-ink">{item.label}</p>
-                      <p className="mt-0.5 text-[0.58rem] text-muted">{item.meta}</p>
+                      <p className="text-2xs font-medium text-ink">{item.label}</p>
+                      <p className="mt-0.5 text-2xs text-muted">{item.meta}</p>
                     </div>
-                    <span className="mt-1 text-[0.55rem] font-semibold tracking-wide text-muted uppercase">
+                    <span className="mt-1 text-2xs font-semibold tracking-wide text-muted uppercase">
                       {item.status}
                     </span>
                   </li>
@@ -226,49 +228,50 @@ export function RepModule() {
             subtitle="Repositorio documental"
             action={<GhostButton icon={FileText}>Abrir</GhostButton>}
           />
-          <ul className="divide-y divide-[#f3f2e8]">
+          <ul className="divide-y divide-app-line-subtle">
             {docs.map((doc) => (
               <li key={doc.name} className="flex items-center gap-3 px-5 py-3">
-                <span className="grid size-8 place-items-center rounded-lg bg-[#f6f5ed] text-[0.5rem] font-bold tracking-wide text-[#58724e]">
+                <span className="grid size-8 place-items-center rounded-lg bg-app-surface-muted text-2xs font-bold tracking-wide text-app-accent">
                   {doc.type}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[0.68rem] font-medium text-ink">{doc.name}</p>
-                  <p className="mt-0.5 text-[0.58rem] text-muted">{doc.size} · {doc.date}</p>
+                  <p className="truncate text-2xs font-medium text-ink">{doc.name}</p>
+                  <p className="mt-0.5 text-2xs text-muted">{doc.size} · {doc.date}</p>
                 </div>
-                <ArrowUpRight className="size-3.5 text-[#c6ccbb]" />
+                <ArrowUpRight className="size-3.5 text-app-line-strong" />
               </li>
             ))}
           </ul>
         </Card>
 
-        <Card className="flex min-w-0 flex-col justify-between gap-5 bg-[#f6f5ed] p-5">
+        <Card className="flex min-w-0 flex-col justify-between gap-5 bg-app-surface-muted p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-xl">
-              <p className="text-[0.6rem] font-semibold tracking-[0.14em] text-[#58724e] uppercase">Integración SIG</p>
+              <p className="text-2xs font-semibold tracking-[0.14em] text-app-accent uppercase">Integración SIG</p>
               <p className="mt-2 font-display text-lg leading-snug font-medium text-ink">
                 Los datos de valorización se sincronizan con el reporte anual y la matriz de riesgo.
               </p>
-              <p className="mt-1.5 text-[0.65rem] leading-relaxed text-muted">
+              <p className="mt-1.5 text-2xs leading-relaxed text-muted">
                 Cada tonelada declarada genera evidencia trazable, responsable y fecha de verificación.
               </p>
             </div>
             <button
               type="button"
-              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-[#cbd3c3] bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:border-[#a3b39a]"
+              onClick={() => notify("Ver trazabilidad")}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-lg border border-app-control bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:border-app-accent"
             >
               Ver trazabilidad <ArrowUpRight className="size-3.5" />
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 border-t border-[#dde5da] pt-4">
+          <div className="grid grid-cols-3 gap-3 border-t border-app-line pt-4">
             {[
               { label: "Trazabilidad", value: "100%" },
               { label: "Última conciliación", value: "28 nov" },
               { label: "Evidencias pendientes", value: "3" },
             ].map((item) => (
               <div key={item.label}>
-                <p className="text-[0.55rem] tracking-wide text-muted uppercase">{item.label}</p>
+                <p className="text-2xs tracking-wide text-muted uppercase">{item.label}</p>
                 <p className="mt-1 text-sm font-semibold text-ink">{item.value}</p>
               </div>
             ))}
