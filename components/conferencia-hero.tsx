@@ -123,7 +123,7 @@ function HitosColumns({ expanded = false }: { expanded?: boolean }) {
 
         <div className={rightCol}>
           <p className={eyebrow}>Estudiantes</p>
-          <h2 className={title}>Hackathon Sustentable 2027</h2>
+          <h2 className={title}>Hackathon Sustentable</h2>
 
           <dl className={list}>
             <div className={row}>
