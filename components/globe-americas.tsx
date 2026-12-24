@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { geoCentroid, geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { FeatureCollection, Geometry } from "geojson";
@@ -237,11 +238,18 @@ export function GlobeAmericas() {
                 onMouseLeave={() => setHoveredId(null)}
                 aria-label={country.name}
                 title={`${country.name} · ${country.tier}`}
-                className={`cursor-pointer rounded-md px-0.5 text-3xl leading-none transition-transform duration-200 hover:-translate-y-0.5 ${
+                className={`cursor-pointer rounded-[3px] transition-transform duration-200 hover:-translate-y-0.5 ${
                   hoveredId === country.id ? "-translate-y-0.5 scale-110" : ""
                 }`}
               >
-                <span aria-hidden="true">{country.flag}</span>
+                <Image
+                  src={country.flag}
+                  alt=""
+                  width={36}
+                  height={24}
+                  aria-hidden="true"
+                  className="h-5 w-8 rounded-[2px] object-cover shadow-sm ring-1 ring-paper/15"
+                />
               </button>
             ))}
           </div>
