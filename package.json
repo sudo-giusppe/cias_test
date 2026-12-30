@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:develop": "NEXT_PUBLIC_VERCEL_ENV=preview next build",
-    "build:hostgator": "NEXT_PUBLIC_VERCEL_ENV=production HOSTGATOR_STATIC_EXPORT=1 next build && node scripts/prepare-hostgator.mjs",
+    "build:hostgator": "NEXT_PUBLIC_VERCEL_ENV=production HOSTGATOR_STATIC_EXPORT=1 next build --webpack && node scripts/prepare-hostgator.mjs",
     "start": "next start"
   },
   "dependencies": {

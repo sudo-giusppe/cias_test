@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
         output: "export",
         trailingSlash: true,
         images: { unoptimized: true },
+        // Hostgator limita procesos por usuario: el build corre en un solo proceso.
+        experimental: { webpackBuildWorker: false, cpus: 1 },
       }
     : {}),
 };
