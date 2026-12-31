@@ -80,7 +80,7 @@ function HitosColumns({ expanded = false }: { expanded?: boolean }) {
               </dt>
               <dd>
                 <p className={itemTitle}>Envío de resúmenes</p>
-                <p className={itemDesc}>Convocatoria UACJ · USD 60</p>
+                <p className={itemDesc}>Convocatoria</p>
               </dd>
             </div>
             <div className={row}>
