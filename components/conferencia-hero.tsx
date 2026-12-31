@@ -154,7 +154,7 @@ function HitosColumns({ expanded = false }: { expanded?: boolean }) {
               <dt className={dateCell}>21/10</dt>
               <dd>
                 <p className={itemTitle}>Resultados y premiación</p>
-                <p className={itemDesc}>Cierre del hackathon</p>
+                <p className={itemDesc}>Cierre del rally</p>
               </dd>
             </div>
           </dl>
