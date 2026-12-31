@@ -70,8 +70,8 @@ function mixColor(from: [number, number, number], to: [number, number, number], 
   ] as const;
 }
 
-const PAPER: [number, number, number] = [251, 250, 246];
-const LIME: [number, number, number] = [242, 201, 76];
+const FOREST: [number, number, number] = [30, 77, 43];
+const LEAF: [number, number, number] = [110, 171, 93];
 
 export function RallyField() {
   const reduce = useHydrationSafeReducedMotion();
@@ -222,9 +222,9 @@ export function RallyField() {
 
       const spotlight = 0.35 + strength * 0.65;
       const glowGradient = context.createRadialGradient(px, py, 0, px, py, half * 0.95);
-      glowGradient.addColorStop(0, `rgba(242, 201, 76, ${0.1 * strength + 0.02})`);
-      glowGradient.addColorStop(0.5, `rgba(110, 171, 93, ${0.07 * spotlight})`);
-      glowGradient.addColorStop(1, "rgba(20, 53, 30, 0)");
+      glowGradient.addColorStop(0, `rgba(110, 171, 93, ${0.16 * strength + 0.03})`);
+      glowGradient.addColorStop(0.5, `rgba(110, 171, 93, ${0.1 * spotlight})`);
+      glowGradient.addColorStop(1, "rgba(110, 171, 93, 0)");
       context.fillStyle = glowGradient;
       context.fillRect(0, 0, width, height);
 
@@ -237,7 +237,7 @@ export function RallyField() {
         context.arc(0, 0, half * ringRadius, 0, Math.PI * 2);
         context.setLineDash(index === 0 ? [1, 9] : index === 1 ? [3, 12] : [1, 7]);
         context.lineWidth = 1;
-        context.strokeStyle = `rgba(251, 250, 246, ${0.12 - index * 0.02})`;
+        context.strokeStyle = `rgba(30, 77, 43, ${0.16 - index * 0.03})`;
         context.stroke();
         context.restore();
       });
@@ -248,19 +248,19 @@ export function RallyField() {
         context.translate(px, py);
         context.beginPath();
         context.arc(0, 0, 14, 0, Math.PI * 2);
-        context.strokeStyle = `rgba(251, 250, 246, ${0.14 * strength})`;
+        context.strokeStyle = `rgba(30, 77, 43, ${0.24 * strength})`;
         context.lineWidth = 1;
         context.stroke();
         context.rotate(time * 0.7);
         context.beginPath();
         context.arc(0, 0, 23, 0, Math.PI * 2);
         context.setLineDash([1.5, 7]);
-        context.strokeStyle = `rgba(242, 201, 76, ${0.38 * strength})`;
+        context.strokeStyle = `rgba(47, 107, 59, ${0.5 * strength})`;
         context.stroke();
         context.setLineDash([]);
         context.beginPath();
         context.arc(23, 0, 1.7, 0, Math.PI * 2);
-        context.fillStyle = `rgba(242, 201, 76, ${0.85 * strength})`;
+        context.fillStyle = `rgba(47, 107, 59, ${0.9 * strength})`;
         context.fill();
         context.restore();
       }
@@ -279,9 +279,9 @@ export function RallyField() {
 
           const proximity = 1 - Math.sqrt(distanceSq) / linkDistance;
           const glow = Math.max(a.glow, b.glow);
-          const alpha = proximity * (0.07 + glow * 0.45);
+          const alpha = proximity * (0.16 + glow * 0.42);
           const mixT = Math.min(1, Math.max(0, (glow - 0.12) * 1.4));
-          const [r, g, bl] = mixColor(PAPER, LIME, mixT);
+          const [r, g, bl] = mixColor(FOREST, LEAF, mixT);
 
           context.strokeStyle = `rgba(${r}, ${g}, ${bl}, ${alpha})`;
           context.lineWidth = blendWidth(glow);
@@ -296,13 +296,13 @@ export function RallyField() {
         if (node.glow > 0.1) {
           context.beginPath();
           context.arc(node.x, node.y, 3 + node.glow * 8, 0, Math.PI * 2);
-          context.fillStyle = `rgba(242, 201, 76, ${0.13 * node.glow})`;
+          context.fillStyle = `rgba(110, 171, 93, ${0.2 * node.glow})`;
           context.fill();
         }
 
         const mixT = Math.min(1, Math.max(0, (node.glow - 0.2) / 0.5));
-        const [r, g, bl] = mixColor(PAPER, LIME, mixT);
-        const alpha = 0.42 + mixT * 0.55;
+        const [r, g, bl] = mixColor(FOREST, LEAF, mixT);
+        const alpha = 0.38 + mixT * 0.55;
         context.beginPath();
         context.arc(node.x, node.y, node.size * (1 + node.glow * 0.8), 0, Math.PI * 2);
         context.fillStyle = `rgba(${r}, ${g}, ${bl}, ${alpha})`;
@@ -311,12 +311,12 @@ export function RallyField() {
 
       context.beginPath();
       context.arc(cx, cy, 4, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(251, 250, 246, 0.18)";
+      context.strokeStyle = "rgba(30, 77, 43, 0.28)";
       context.lineWidth = 1;
       context.stroke();
       context.beginPath();
       context.arc(cx, cy, 2, 0, Math.PI * 2);
-      context.fillStyle = "rgba(242, 201, 76, 0.9)";
+      context.fillStyle = "rgba(47, 107, 59, 0.9)";
       context.fill();
 
       for (const pulse of pointer.pulses) {
@@ -326,7 +326,7 @@ export function RallyField() {
         const radius = Math.max(0, progress * half * 1.35);
         context.beginPath();
         context.arc(pulse.x, pulse.y, radius, 0, Math.PI * 2);
-        context.strokeStyle = `rgba(242, 201, 76, ${(1 - progress) * 0.38})`;
+        context.strokeStyle = `rgba(47, 107, 59, ${(1 - progress) * 0.45})`;
         context.lineWidth = 1;
         context.stroke();
       }
@@ -448,37 +448,17 @@ export function RallyField() {
           },
         ];
       }}
-      className="relative mx-auto aspect-square w-full max-w-[31rem] cursor-crosshair touch-pan-y overflow-hidden rounded-[2rem] border border-forest/10 bg-forest-deep shadow-soft select-none"
+      className="relative mx-auto aspect-square w-full max-w-[31rem] cursor-crosshair touch-pan-y overflow-hidden select-none"
     >
-      <div
+      <canvas
+        ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="absolute inset-0 size-full"
         style={{
-          background:
-            "radial-gradient(circle at 30% 20%, rgba(110, 171, 93, 0.16), transparent 58%)",
+          maskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 96%)",
+          WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 96%)",
         }}
       />
-      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 size-full" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[2rem] shadow-[inset_0_0_80px_rgba(20,53,30,0.55)]"
-      />
-
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-5 text-paper sm:p-6">
-        <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-paper/55 uppercase">
-          <span className="size-1.5 rounded-full bg-lime" />
-          Rally Sustentable
-        </div>
-        <div className="flex items-end justify-between gap-4">
-          <span className="text-[10px] font-medium tracking-[0.16em] text-paper/40 uppercase">
-            <span className="sm:hidden">Toca para pulsar</span>
-            <span className="hidden sm:inline">Mueve el cursor · Toca para pulsar</span>
-          </span>
-          <span className="font-display text-xl leading-none text-paper/50 italic">
-            2027
-          </span>
-        </div>
-      </div>
     </div>
   );
 }
