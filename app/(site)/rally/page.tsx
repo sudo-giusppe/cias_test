@@ -5,12 +5,9 @@ import { Reveal, TextReveal } from "@/components/reveal";
 import { RallyField } from "@/components/rally/rally-field";
 import { RallyTimeline } from "@/components/rally/rally-timeline";
 import { RallyAccordion } from "@/components/rally/rally-accordion";
-import { RallySpotlightCard } from "@/components/rally/rally-spotlight-card";
 import { RallyIcon } from "@/components/rally/rally-icon";
 import {
   rallyBases,
-  rallyCriteria,
-  rallyFaqs,
   rallySteps,
   rallySubnav,
 } from "@/lib/rally";
@@ -319,123 +316,6 @@ export default function RallyPage() {
                 items={rallyBases}
                 idPrefix="rally-bases"
                 defaultOpenId="participantes"
-              />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Evaluación */}
-      <section
-        id="evaluacion"
-        className="mx-auto w-full max-w-7xl scroll-mt-32 px-5 py-20 lg:px-8 lg:py-24"
-      >
-        <TextReveal>
-          <div className="max-w-2xl">
-            <p className="text-2xs font-semibold tracking-[0.22em] text-moss uppercase">
-              Evaluación
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
-              Cinco criterios para{" "}
-              <span className="font-semibold text-moss italic">buenas propuestas</span>.
-            </h2>
-            <p className="mt-4 text-[15px] leading-[1.7] text-muted">
-              Un jurado interdisciplinario revisará cada video pitch y valorará el potencial real
-              de la solución para generar un cambio positivo.
-            </p>
-          </div>
-        </TextReveal>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rallyCriteria.map((criterion, index) => (
-            <Reveal
-              key={criterion.n}
-              delay={(index % 3) * 0.06}
-              className="h-full"
-            >
-              <RallySpotlightCard>
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-10 place-items-center rounded-xl bg-sage text-forest">
-                    <RallyIcon name={criterion.icon} className="size-5" />
-                  </span>
-                  <span className="font-display text-sm text-moss/60 italic">
-                    {criterion.n}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-xl leading-snug font-normal text-ink">
-                  {criterion.title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.7] text-muted">
-                  {criterion.description}
-                </p>
-              </RallySpotlightCard>
-            </Reveal>
-          ))}
-
-          <Reveal delay={0.12} className="h-full">
-            <div className="grain relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] bg-forest p-6 text-paper">
-              <div
-                aria-hidden="true"
-                className="absolute -top-12 -right-12 size-40 rounded-full border border-paper/10"
-              />
-              <div>
-                <span className="grid size-10 place-items-center rounded-xl bg-paper/10 text-lime">
-                  <Users className="size-5" />
-                </span>
-                <p className="mt-5 text-2xs font-semibold tracking-[0.2em] text-lime uppercase">
-                  Jurado
-                </p>
-                <h3 className="mt-2 font-display text-xl leading-snug font-normal">
-                  Mirada interdisciplinaria
-                </h3>
-                <p className="mt-2 text-sm leading-[1.7] text-paper/65">
-                  Especialistas de las universidades organizadoras y del ecosistema de innovación
-                  evaluarán las propuestas de forma integrada.
-                </p>
-              </div>
-              <p className="mt-6 text-xs font-medium text-paper/55">
-                Resultados: 21 de octubre de 2027
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="scroll-mt-32 border-y border-line/70 bg-cream/30">
-        <div className="mx-auto w-full max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-16">
-            <div>
-              <TextReveal>
-                <p className="text-2xs font-semibold tracking-[0.22em] text-moss uppercase">
-                  Preguntas frecuentes
-                </p>
-              </TextReveal>
-              <TextReveal delay={0.05}>
-                <h2 className="mt-3 font-display text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
-                  Antes de{" "}
-                  <span className="font-semibold text-moss italic">sumarte</span>.
-                </h2>
-              </TextReveal>
-              <TextReveal delay={0.1}>
-                <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-muted">
-                  ¿Tienes otra duda sobre el Rally? Escríbenos a{" "}
-                  <a
-                    href="mailto:contacto@americasustentable.cl"
-                    className="font-semibold text-forest underline decoration-line underline-offset-4 hover:text-moss"
-                  >
-                    contacto@americasustentable.cl
-                  </a>
-                  .
-                </p>
-              </TextReveal>
-            </div>
-
-            <Reveal y={18} blur={false}>
-              <RallyAccordion
-                items={rallyFaqs}
-                idPrefix="rally-faq"
-                defaultOpenId="faq-disciplina"
               />
             </Reveal>
           </div>
