@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Globe2,
@@ -58,6 +60,9 @@ function HitosColumns({ expanded = false }: { expanded?: boolean }) {
   const buttonClass = expanded
     ? "inline-flex w-full items-center justify-center gap-2 rounded-full border border-line/70 bg-white px-5 py-4 text-base font-semibold whitespace-nowrap text-forest shadow-[0_14px_30px_-20px_rgba(20,53,30,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream"
     : "inline-flex w-full items-center justify-center gap-2 rounded-full border border-line/70 bg-white px-4 py-4 text-sm font-semibold whitespace-nowrap text-forest shadow-[0_14px_30px_-20px_rgba(20,53,30,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream";
+  const secondaryLink = expanded
+    ? "mt-4 inline-flex w-full items-center justify-center gap-1.5 text-base font-semibold text-moss transition-colors hover:text-forest"
+    : "mt-3 inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-moss transition-colors hover:text-forest";
   const iconClass = expanded ? "size-5" : "size-4";
 
   return (
@@ -163,6 +168,9 @@ function HitosColumns({ expanded = false }: { expanded?: boolean }) {
             <a href="/conferencia/registro-equipos" className={buttonClass}>
               Rally Sustentable 2027 <ArrowUpRight className={iconClass} />
             </a>
+            <Link href="/rally" className={secondaryLink}>
+              Conocer el Rally <ArrowRight className={iconClass} />
+            </Link>
           </div>
         </div>
       </div>
