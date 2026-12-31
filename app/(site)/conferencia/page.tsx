@@ -227,7 +227,7 @@ export default function ConferenciaPage() {
                   <PlayCircle className="size-5" />
                 </span>
                 <p className="mt-6 text-2xs font-semibold tracking-[0.2em] text-lime uppercase">
-                  Seminario de lanzamiento
+                  Lanzamiento Rally Sustentable
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-normal">19 de agosto de 2027</h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/65">
