@@ -64,7 +64,12 @@ const markers = participatingCountries
     if (!shape) return null;
     const point = projection(geoCentroid(shape));
     if (!point) return null;
-    return { ...country, point };
+    // Redondea para evitar diferencias de coma flotante entre servidor y cliente.
+    const rounded: [number, number] = [
+      Number(point[0].toFixed(2)),
+      Number(point[1].toFixed(2)),
+    ];
+    return { ...country, point: rounded };
   })
   .filter((marker): marker is NonNullable<typeof marker> => marker !== null);
 
@@ -166,9 +171,7 @@ export function GlobeAmericas() {
                     onMouseEnter={() => setHoveredId(marker.id)}
                     onMouseLeave={() => setHoveredId(null)}
                   >
-                    <title>
-                      {marker.name}: {marker.contributions} contribuciones
-                    </title>
+                    <title>{`${marker.name}: ${marker.contributions} contribuciones`}</title>
                   </circle>
                   {placement && (
                     <text

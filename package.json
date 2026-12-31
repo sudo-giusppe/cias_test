@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
     "build:develop": "NEXT_PUBLIC_VERCEL_ENV=preview next build",
     "build:hostgator": "NEXT_PUBLIC_VERCEL_ENV=production HOSTGATOR_STATIC_EXPORT=1 next build --webpack && node scripts/prepare-hostgator.mjs",
