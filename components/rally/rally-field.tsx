@@ -3,28 +3,66 @@
 import { useEffect, useRef } from "react";
 import { useHydrationSafeReducedMotion } from "@/lib/use-reduced-motion";
 
-type FieldNode = {
-  angle: number;
-  radius: number;
-  spin: number;
-  phase: number;
-  size: number;
+type DotKind = "back" | "belly" | "fin" | "tail" | "eye";
+
+type WhaleDot = {
   x: number;
   y: number;
-  vx: number;
-  vy: number;
-  glow: number;
+  kind: DotKind;
+  size: number;
+  phase: number;
 };
 
 type Pulse = {
   x: number;
   y: number;
-  start: number;
+  spawned?: boolean;
 };
 
-const NODE_COUNT = 144;
-const LINK_FACTOR = 0.26;
-const REACH_FACTOR = 0.92;
+type Bubble = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  gravity: number;
+  radius: number;
+  life: number;
+  maxLife: number;
+  tone: "forest" | "moss" | "leaf";
+};
+
+const GRID_STEP = 0.058;
+const WHALE_SCALE_FACTOR = 0.52;
+
+const COLORS: Record<DotKind, [number, number, number]> = {
+  back: [30, 77, 43],
+  belly: [110, 171, 93],
+  fin: [47, 107, 59],
+  tail: [30, 77, 43],
+  eye: [20, 53, 30],
+};
+
+const BASE_ALPHA: Record<DotKind, number> = {
+  back: 0.82,
+  belly: 0.92,
+  fin: 0.88,
+  tail: 0.78,
+  eye: 1,
+};
+
+const LEAF: [number, number, number] = [110, 171, 93];
+
+function mixColor(from: [number, number, number], to: [number, number, number], t: number) {
+  return [
+    Math.round(from[0] + (to[0] - from[0]) * t),
+    Math.round(from[1] + (to[1] - from[1]) * t),
+    Math.round(from[2] + (to[2] - from[2]) * t),
+  ] as const;
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
 
 function createRandom(seed: number) {
   let value = seed;
@@ -37,41 +75,77 @@ function createRandom(seed: number) {
   };
 }
 
-function createNodes(): FieldNode[] {
+function insideCapsule(
+  x: number,
+  y: number,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  startRadius: number,
+  endRadius: number,
+) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const t = clamp(((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy), 0, 1);
+  const nearestX = x1 + dx * t;
+  const nearestY = y1 + dy * t;
+  const radius = startRadius + (endRadius - startRadius) * t;
+  return (x - nearestX) ** 2 + (y - nearestY) ** 2 <= radius * radius;
+}
+
+function classifyWhalePoint(x: number, y: number): DotKind | null {
+  const body = ((x - 0.12) / 0.7) ** 2 + ((y + 0.01) / 0.4) ** 2 <= 1;
+  const head = ((x - 0.44) / 0.4) ** 2 + ((y + 0.02) / 0.36) ** 2 <= 1;
+
+  const stock = insideCapsule(x, y, -0.34, 0, -0.88, 0, 0.2, 0.035);
+  const flukeUp = insideCapsule(x, y, -0.82, -0.015, -1.15, -0.45, 0.065, 0.045);
+  const flukeDown = insideCapsule(x, y, -0.82, 0.015, -1.15, 0.45, 0.065, 0.045);
+  const fin = insideCapsule(x, y, 0.22, 0.3, -0.06, 0.54, 0.1, 0.045);
+
+  const eye = (x - 0.58) ** 2 + (y + 0.02) ** 2 <= 0.036 ** 2;
+  if (eye) return "eye";
+
+  let mouth = false;
+  if (x >= 0.42 && x <= 0.84) {
+    const mouthY = 0.1 + 0.07 * Math.pow((0.84 - x) / 0.42, 1.6);
+    mouth = Math.abs(y - mouthY) < 0.024;
+  }
+
+  const tail = stock || flukeUp || flukeDown;
+  const solid = (body || head || tail || fin) && !mouth;
+  if (!solid) return null;
+
+  if (fin) return "fin";
+  if (tail) return "tail";
+  if (y > 0.12) return "belly";
+  return "back";
+}
+
+function createWhaleDots(): WhaleDot[] {
   const random = createRandom(2027);
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  const dots: WhaleDot[] = [];
 
-  return Array.from({ length: NODE_COUNT }, (_, index) => {
-    const progress = (index + 0.5) / NODE_COUNT;
-    const radius = 0.13 + Math.sqrt(progress) * 0.84;
-    const angle = index * goldenAngle + (random() - 0.5) * 0.5;
-    const isHub = index % 17 === 0;
+  for (let x = -1.24; x <= 0.9; x += GRID_STEP) {
+    for (let y = -0.58; y <= 0.62; y += GRID_STEP) {
+      const kind = classifyWhalePoint(x, y);
+      if (!kind) continue;
 
-    return {
-      angle,
-      radius,
-      spin: (0.018 + (1 - radius) * 0.034) * (random() < 0.5 ? 1 : 0.72),
-      phase: random() * Math.PI * 2,
-      size: (0.8 + random() * 1.3) + (isHub ? 0.9 : 0),
-      x: 0,
-      y: 0,
-      vx: 0,
-      vy: 0,
-      glow: 0,
-    };
-  });
+      const baseSize =
+        kind === "eye" ? 0.024 : kind === "belly" ? 0.0155 : kind === "tail" ? 0.0165 : 0.0175;
+
+      dots.push({
+        x,
+        y,
+        kind,
+        size: baseSize * (0.9 + random() * 0.2),
+        phase: random() * Math.PI * 2,
+      });
+    }
+  }
+
+  return dots;
 }
-
-function mixColor(from: [number, number, number], to: [number, number, number], t: number) {
-  return [
-    Math.round(from[0] + (to[0] - from[0]) * t),
-    Math.round(from[1] + (to[1] - from[1]) * t),
-    Math.round(from[2] + (to[2] - from[2]) * t),
-  ] as const;
-}
-
-const FOREST: [number, number, number] = [30, 77, 43];
-const LEAF: [number, number, number] = [110, 171, 93];
 
 export function RallyField() {
   const reduce = useHydrationSafeReducedMotion();
@@ -92,23 +166,32 @@ export function RallyField() {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const nodes = createNodes();
+    const dots = createWhaleDots();
     const pointer = pointerRef.current;
+    const random = createRandom(7);
 
     let width = 0;
     let height = 0;
     let half = 0;
     let cx = 0;
     let cy = 0;
-    let time = 0;
-    let px = 0;
-    let py = 0;
-    let strength = 0;
-    let initialized = false;
+    let scale = 0;
+    let placed = false;
+    let disposed = false;
     let frameId = 0;
     let lastFrame = 0;
     let inView = true;
-    let disposed = false;
+
+    let whaleX = 0;
+    let whaleY = 0;
+    let velocityX = 0;
+    let velocityY = 0;
+    let facing = 1;
+    let facingTarget = 1;
+    let pitch = 0;
+    let wavePhase = 0;
+    let bubbleTimer = 0;
+    const bubbles: Bubble[] = [];
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -119,6 +202,7 @@ export function RallyField() {
       half = Math.min(width, height) / 2;
       cx = width / 2;
       cy = height / 2;
+      scale = half * WHALE_SCALE_FACTOR;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
@@ -128,233 +212,230 @@ export function RallyField() {
       if (pointer.tx < 0 || pointer.ty < 0) {
         pointer.tx = width * 0.64;
         pointer.ty = height * 0.38;
-        px = pointer.tx;
-        py = pointer.ty;
       }
 
-      initialized = false;
+      if (!placed) {
+        whaleX = cx;
+        whaleY = cy;
+        placed = true;
+      }
     };
 
-    const computeTarget = (node: FieldNode, now: number) => {
-      const angle = node.angle + time * node.spin;
-      const breathing = Math.sin(time * 0.55 + node.phase) * 0.02;
-      const radial = (node.radius + breathing) * half * 0.88;
-      const baseX = cx + Math.cos(angle) * radial;
-      const baseY = cy + Math.sin(angle) * radial;
+    const localToWorld = (localX: number, localY: number) => {
+      const flippedX = localX * facing;
+      const cosPitch = Math.cos(pitch);
+      const sinPitch = Math.sin(pitch);
+      return {
+        x: whaleX + (flippedX * cosPitch - localY * sinPitch) * scale,
+        y: whaleY + (flippedX * sinPitch + localY * cosPitch) * scale,
+      };
+    };
 
-      const nx = (px - cx) / half;
-      const ny = (py - cy) / half;
-      const depth = 0.45 + node.radius * 0.55;
-      let targetX = baseX + nx * 11 * depth;
-      let targetY = baseY + ny * 11 * depth;
+    const spawnSpout = () => {
+      const origin = localToWorld(0.12, -0.42);
+      for (let i = 0; i < 18; i += 1) {
+        const spread = (random() - 0.5) * 120;
+        const lift = 65 + random() * 105;
+        bubbles.push({
+          x: origin.x + (random() - 0.5) * 12,
+          y: origin.y + (random() - 0.5) * 8,
+          vx: spread,
+          vy: -lift,
+          gravity: 130,
+          radius: 1.2 + random() * 1.7,
+          life: 0,
+          maxLife: 0.8 + random() * 0.7,
+          tone: random() > 0.35 ? "leaf" : "moss",
+        });
+      }
+      if (bubbles.length > 70) bubbles.splice(0, bubbles.length - 70);
+    };
 
-      const reach = half * REACH_FACTOR;
-      const dx = px - baseX;
-      const dy = py - baseY;
-      const distance = Math.hypot(dx, dy) || 1;
-      let glow = 0;
+    const advance = (dt: number) => {
+      const dxPointer = pointer.tx - whaleX;
+      const dyPointer = pointer.ty - whaleY;
 
-      if (distance < reach) {
-        const falloff = 1 - distance / reach;
-        glow = falloff * falloff * strength;
-        targetX += dx * falloff * 0.34 * strength;
-        targetY += dy * falloff * 0.34 * strength;
-        targetX += (-dy / distance) * falloff * 9 * strength;
-        targetY += (dx / distance) * falloff * 9 * strength;
+      if (Math.abs(dxPointer) > 14) {
+        facingTarget = dxPointer > 0 ? 1 : -1;
+      }
+      facing += (facingTarget - facing) * clamp(5 * dt, 0, 1);
+
+      let targetX: number;
+      let targetY: number;
+      if (pointer.active) {
+        targetX = pointer.tx;
+        targetY = pointer.ty;
+      } else {
+        targetX = cx + Math.cos(wavePhase * 0.12) * half * 0.34;
+        targetY = cy + Math.sin(wavePhase * 0.18) * half * 0.2;
       }
 
+      const marginX = scale * 1.22;
+      const marginY = scale * 0.62;
+      targetX = clamp(targetX, marginX, width - marginX);
+      targetY = clamp(targetY, marginY, height - marginY);
+
+      const targetDx = targetX - whaleX;
+      const targetDy = targetY - whaleY;
+
+      velocityX += targetDx * 12 * dt;
+      velocityY += targetDy * 12 * dt;
+      const damping = Math.exp(-5.8 * dt);
+      velocityX *= damping;
+      velocityY *= damping;
+
+      const speed = Math.hypot(velocityX, velocityY);
+      const maxSpeed = half * 1.25;
+      if (speed > maxSpeed) {
+        velocityX = (velocityX / speed) * maxSpeed;
+        velocityY = (velocityY / speed) * maxSpeed;
+      }
+
+      whaleX = clamp(whaleX + velocityX * dt, marginX, width - marginX);
+      whaleY = clamp(whaleY + velocityY * dt, marginY, height - marginY);
+
+      const pitchTarget = clamp(
+        Math.atan2(targetDy * facingTarget, Math.abs(targetDx) + half * 0.22) * 0.72,
+        -0.45,
+        0.45,
+      );
+      pitch += (pitchTarget - pitch) * clamp(5 * dt, 0, 1);
+
+      const speedFactor = clamp(speed / (half * 0.9), 0, 1.4);
+      wavePhase += dt * (3.1 + speedFactor * 2.4);
+
       for (const pulse of pointer.pulses) {
-        const age = (now - pulse.start) / 1000;
-        if (age < 0 || age > 1.1) continue;
-        const waveRadius = age * half * 1.35;
-        const pulseDx = baseX - pulse.x;
-        const pulseDy = baseY - pulse.y;
-        const pulseDistance = Math.hypot(pulseDx, pulseDy) || 1;
-        const ringDistance = pulseDistance - waveRadius;
-        const band = half * 0.12;
-        const wave = Math.exp(-(ringDistance * ringDistance) / (2 * band * band)) * (1 - age / 1.1);
-        if (wave > 0.01) {
-          const push = wave * 24;
-          targetX += (pulseDx / pulseDistance) * push;
-          targetY += (pulseDy / pulseDistance) * push;
+        if (!pulse.spawned) {
+          pulse.spawned = true;
+          spawnSpout();
+        }
+      }
+      pointer.pulses = pointer.pulses.filter((pulse) => !pulse.spawned);
+
+      bubbleTimer -= dt;
+      if (bubbleTimer <= 0) {
+        bubbleTimer = 0.16 + random() * 0.16;
+        if (bubbles.length < 46) {
+          const behind = scale * (0.65 + random() * 0.45);
+          bubbles.push({
+            x: whaleX - facing * behind + (random() - 0.5) * scale * 0.35,
+            y: whaleY + (random() - 0.5) * scale * 0.55,
+            vx: -velocityX * 0.08 + (random() - 0.5) * 9,
+            vy: -8 - random() * 12,
+            gravity: -6,
+            radius: 0.8 + random() * 1.1,
+            life: 0,
+            maxLife: 1.2 + random() * 0.9,
+            tone: random() > 0.5 ? "forest" : "moss",
+          });
         }
       }
 
-      return { targetX, targetY, glow };
-    };
-
-    const advance = (dtScale: number, now: number) => {
-      time += (dtScale * 16.6667) / 1000;
-      pointer.pulses = pointer.pulses.filter((pulse) => now - pulse.start < 1100);
-
-      const targetStrength = pointer.active ? 1 : 0.2;
-      const smoothing = Math.min(1, 0.11 * dtScale);
-      px += (pointer.tx - px) * smoothing;
-      py += (pointer.ty - py) * smoothing;
-      strength += (targetStrength - strength) * Math.min(1, 0.08 * dtScale);
-
-      for (const node of nodes) {
-        const { targetX, targetY, glow } = computeTarget(node, now);
-        node.glow += (glow - node.glow) * Math.min(1, 0.18 * dtScale);
-
-        if (!initialized) {
-          node.x = targetX;
-          node.y = targetY;
-          node.vx = 0;
-          node.vy = 0;
+      for (let index = bubbles.length - 1; index >= 0; index -= 1) {
+        const bubble = bubbles[index];
+        bubble.life += dt;
+        if (bubble.life >= bubble.maxLife) {
+          bubbles.splice(index, 1);
           continue;
         }
-
-        node.vx += (targetX - node.x) * 0.055 * dtScale;
-        node.vy += (targetY - node.y) * 0.055 * dtScale;
-        const damp = Math.pow(0.84, dtScale);
-        node.vx *= damp;
-        node.vy *= damp;
-        node.x += node.vx * dtScale;
-        node.y += node.vy * dtScale;
+        bubble.vy += bubble.gravity * dt;
+        bubble.vx *= Math.exp(-1.1 * dt);
+        bubble.x += bubble.vx * dt;
+        bubble.y += bubble.vy * dt;
       }
-
-      initialized = true;
     };
 
-    const render = (now: number) => {
+    const render = () => {
       context.clearRect(0, 0, width, height);
 
-      const spotlight = 0.35 + strength * 0.65;
-      const glowGradient = context.createRadialGradient(px, py, 0, px, py, half * 0.95);
-      glowGradient.addColorStop(0, `rgba(110, 171, 93, ${0.16 * strength + 0.03})`);
-      glowGradient.addColorStop(0.5, `rgba(110, 171, 93, ${0.1 * spotlight})`);
-      glowGradient.addColorStop(1, "rgba(110, 171, 93, 0)");
-      context.fillStyle = glowGradient;
-      context.fillRect(0, 0, width, height);
+      const cosPitch = Math.cos(pitch);
+      const sinPitch = Math.sin(pitch);
 
-      context.save();
-      context.translate(cx, cy);
-      [0.44, 0.33, 0.21].forEach((ringRadius, index) => {
-        context.save();
-        context.rotate(time * (index % 2 === 0 ? 0.055 : -0.075));
+      for (const bubble of bubbles) {
+        const remaining = 1 - bubble.life / bubble.maxLife;
+        const alpha = Math.sin(Math.min(1, remaining * 1.6) * Math.PI * 0.5) * 0.42;
+        const color =
+          bubble.tone === "leaf"
+            ? "110, 171, 93"
+            : bubble.tone === "moss"
+              ? "47, 107, 59"
+              : "30, 77, 43";
         context.beginPath();
-        context.arc(0, 0, half * ringRadius, 0, Math.PI * 2);
-        context.setLineDash(index === 0 ? [1, 9] : index === 1 ? [3, 12] : [1, 7]);
-        context.lineWidth = 1;
-        context.strokeStyle = `rgba(30, 77, 43, ${0.16 - index * 0.03})`;
-        context.stroke();
-        context.restore();
-      });
-      context.restore();
-
-      if (strength > 0.03) {
-        context.save();
-        context.translate(px, py);
-        context.beginPath();
-        context.arc(0, 0, 14, 0, Math.PI * 2);
-        context.strokeStyle = `rgba(30, 77, 43, ${0.24 * strength})`;
-        context.lineWidth = 1;
-        context.stroke();
-        context.rotate(time * 0.7);
-        context.beginPath();
-        context.arc(0, 0, 23, 0, Math.PI * 2);
-        context.setLineDash([1.5, 7]);
-        context.strokeStyle = `rgba(47, 107, 59, ${0.5 * strength})`;
-        context.stroke();
-        context.setLineDash([]);
-        context.beginPath();
-        context.arc(23, 0, 1.7, 0, Math.PI * 2);
-        context.fillStyle = `rgba(47, 107, 59, ${0.9 * strength})`;
+        context.arc(bubble.x, bubble.y, bubble.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(${color}, ${alpha})`;
         context.fill();
-        context.restore();
       }
 
-      const linkDistance = half * LINK_FACTOR;
-      const linkDistanceSq = linkDistance * linkDistance;
+      const finAngle = Math.sin(wavePhase * 1.35) * 0.16;
+      const cosFin = Math.cos(finAngle);
+      const sinFin = Math.sin(finAngle);
 
-      for (let i = 0; i < nodes.length; i += 1) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const b = nodes[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const distanceSq = dx * dx + dy * dy;
-          if (distanceSq > linkDistanceSq) continue;
+      for (const dot of dots) {
+        let localX = dot.x;
+        let localY = dot.y;
 
-          const proximity = 1 - Math.sqrt(distanceSq) / linkDistance;
-          const glow = Math.max(a.glow, b.glow);
-          const alpha = proximity * (0.16 + glow * 0.42);
-          const mixT = Math.min(1, Math.max(0, (glow - 0.12) * 1.4));
-          const [r, g, bl] = mixColor(FOREST, LEAF, mixT);
-
-          context.strokeStyle = `rgba(${r}, ${g}, ${bl}, ${alpha})`;
-          context.lineWidth = blendWidth(glow);
-          context.beginPath();
-          context.moveTo(a.x, a.y);
-          context.lineTo(b.x, b.y);
-          context.stroke();
-        }
-      }
-
-      for (const node of nodes) {
-        if (node.glow > 0.1) {
-          context.beginPath();
-          context.arc(node.x, node.y, 3 + node.glow * 8, 0, Math.PI * 2);
-          context.fillStyle = `rgba(110, 171, 93, ${0.2 * node.glow})`;
-          context.fill();
+        if (dot.kind === "fin") {
+          const pivotX = 0.18;
+          const pivotY = 0.28;
+          const finX = dot.x - pivotX;
+          const finY = dot.y - pivotY;
+          localX = pivotX + finX * cosFin - finY * sinFin;
+          localY = pivotY + finX * sinFin + finY * cosFin;
         }
 
-        const mixT = Math.min(1, Math.max(0, (node.glow - 0.2) / 0.5));
-        const [r, g, bl] = mixColor(FOREST, LEAF, mixT);
-        const alpha = 0.38 + mixT * 0.55;
+        const tailWeight = Math.pow(Math.max(0, (-dot.x - 0.05) / 1.15), 1.6);
+        const tailWave = tailWeight * 0.115 * Math.sin(wavePhase - dot.x * 2.4);
+        const bodyWave = Math.sin(wavePhase * 0.7 + dot.x * 1.3) * 0.012 * (1 - tailWeight * 0.5);
+        localY += tailWave + bodyWave;
+
+        const flippedX = localX * facing;
+        const worldX = whaleX + (flippedX * cosPitch - localY * sinPitch) * scale;
+        const worldY = whaleY + (flippedX * sinPitch + localY * cosPitch) * scale;
+
+        let highlight = 0;
+        if (pointer.active) {
+          const dx = worldX - pointer.tx;
+          const dy = worldY - pointer.ty;
+          const distance = Math.hypot(dx, dy);
+          const reach = half * 0.55;
+          if (distance < reach) {
+            const falloff = 1 - distance / reach;
+            highlight = falloff * falloff;
+          }
+        }
+
+        const baseColor = COLORS[dot.kind];
+        const [r, g, bl] = mixColor(baseColor, LEAF, highlight * 0.85);
+        const twinkle = Math.sin(wavePhase * 1.2 + dot.phase) * 0.035;
+        const alpha = clamp(BASE_ALPHA[dot.kind] + twinkle + highlight * 0.15, 0, 1);
+        const radius = dot.size * scale * (1 + highlight * 0.4);
+
         context.beginPath();
-        context.arc(node.x, node.y, node.size * (1 + node.glow * 0.8), 0, Math.PI * 2);
+        context.arc(worldX, worldY, radius, 0, Math.PI * 2);
         context.fillStyle = `rgba(${r}, ${g}, ${bl}, ${alpha})`;
         context.fill();
-      }
-
-      context.beginPath();
-      context.arc(cx, cy, 4, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(30, 77, 43, 0.28)";
-      context.lineWidth = 1;
-      context.stroke();
-      context.beginPath();
-      context.arc(cx, cy, 2, 0, Math.PI * 2);
-      context.fillStyle = "rgba(47, 107, 59, 0.9)";
-      context.fill();
-
-      for (const pulse of pointer.pulses) {
-        const age = (now - pulse.start) / 1000;
-        if (age > 1.1) continue;
-        const progress = Math.min(1, Math.max(0, age / 1.1));
-        const radius = Math.max(0, progress * half * 1.35);
-        context.beginPath();
-        context.arc(pulse.x, pulse.y, radius, 0, Math.PI * 2);
-        context.strokeStyle = `rgba(47, 107, 59, ${(1 - progress) * 0.45})`;
-        context.lineWidth = 1;
-        context.stroke();
       }
     };
 
     const drawStatic = () => {
-      time = 0;
-      strength = 0;
-      px = pointer.tx;
-      py = pointer.ty;
-      for (const node of nodes) {
-        const { targetX, targetY } = computeTarget(node, 0);
-        node.x = targetX;
-        node.y = targetY;
-        node.vx = 0;
-        node.vy = 0;
-        node.glow = 0;
-      }
-      initialized = true;
-      render(0);
+      whaleX = cx;
+      whaleY = cy;
+      velocityX = 0;
+      velocityY = 0;
+      facing = 1;
+      facingTarget = 1;
+      pitch = 0;
+      wavePhase = 0.8;
+      bubbles.length = 0;
+      render();
     };
 
     const loop = (now: number) => {
       if (disposed) return;
-      const delta = Math.min(40, Math.max(4, now - lastFrame));
+      const delta = Math.min(40, Math.max(4, now - lastFrame)) / 1000;
       lastFrame = now;
-      advance(delta / 16.6667, now);
-      render(now);
+      advance(delta);
+      render();
       frameId = requestAnimationFrame(loop);
     };
 
@@ -423,29 +504,20 @@ export function RallyField() {
     <div
       ref={containerRef}
       role="img"
-      aria-label="Red interactiva de nodos y conexiones que responde al movimiento del cursor"
+      aria-label="Ballena hecha de puntos que sigue el movimiento del cursor"
       onPointerMove={(event) => {
         updatePointer(event.clientX, event.clientY);
         pointerRef.current.active = true;
       }}
       onPointerLeave={() => {
-        const rect = containerRef.current?.getBoundingClientRect();
         pointerRef.current.active = false;
-        if (rect) {
-          pointerRef.current.tx = rect.width * 0.64;
-          pointerRef.current.ty = rect.height * 0.38;
-        }
       }}
       onPointerDown={(event) => {
         updatePointer(event.clientX, event.clientY);
         pointerRef.current.active = true;
         pointerRef.current.pulses = [
-          ...pointerRef.current.pulses.slice(-3),
-          {
-            x: pointerRef.current.tx,
-            y: pointerRef.current.ty,
-            start: performance.now(),
-          },
+          ...pointerRef.current.pulses.slice(-2),
+          { x: pointerRef.current.tx, y: pointerRef.current.ty },
         ];
       }}
       className="relative mx-auto aspect-square w-full max-w-[31rem] cursor-crosshair touch-pan-y overflow-hidden select-none"
@@ -455,14 +527,10 @@ export function RallyField() {
         aria-hidden="true"
         className="absolute inset-0 size-full"
         style={{
-          maskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 96%)",
-          WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 58%, transparent 96%)",
+          maskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 98%)",
+          WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 98%)",
         }}
       />
     </div>
   );
-}
-
-function blendWidth(glow: number) {
-  return 0.75 + Math.min(1, glow) * 0.45;
 }

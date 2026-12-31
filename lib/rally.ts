@@ -21,8 +21,6 @@ export const rallySubnav = [
   { label: "Cómo funciona", href: "#como-funciona" },
   { label: "Fechas", href: "#fechas" },
   { label: "Bases", href: "#bases" },
-  { label: "Evaluación", href: "#evaluacion" },
-  { label: "Preguntas", href: "#faq" },
 ];
 
 export const rallyMilestones: Array<{
@@ -177,90 +175,3 @@ export const rallyBases: RallyAccordionItem[] = [
   },
 ];
 
-export const rallyCriteria: Array<{
-  n: string;
-  title: string;
-  description: string;
-  icon: RallyIconName;
-}> = [
-  {
-    n: "01",
-    title: "Innovación",
-    description:
-      "Originalidad y grado de novedad de la solución frente al problema planteado.",
-    icon: "sparkles",
-  },
-  {
-    n: "02",
-    title: "Impacto social",
-    description:
-      "Beneficio concreto para comunidades, territorios y personas en América Latina.",
-    icon: "impact",
-  },
-  {
-    n: "03",
-    title: "Sustentabilidad",
-    description:
-      "Prefactibilidad económica y social, con una mirada clara de sustentabilidad ambiental.",
-    icon: "leaf",
-  },
-  {
-    n: "04",
-    title: "Viabilidad técnica",
-    description:
-      "Posibilidad real de implementar la propuesta con los recursos y capacidades disponibles.",
-    icon: "viability",
-  },
-  {
-    n: "05",
-    title: "Presentación",
-    description:
-      "Claridad, evidencia y calidad narrativa del video pitch para comunicar la propuesta.",
-    icon: "presentation",
-  },
-];
-
-export const rallyFaqs: RallyAccordionItem[] = [
-  {
-    id: "faq-disciplina",
-    title: "¿Necesito estudiar ingeniería o una carrera técnica?",
-    points: [
-      "No. El Rally Sustentable está abierto a estudiantes de cualquier disciplina. La diversidad de miradas es parte del valor de los equipos.",
-    ],
-  },
-  {
-    id: "faq-individual",
-    title: "¿Puedo participar solo o con un equipo pequeño?",
-    points: [
-      "Sí. Cada equipo puede estar formado por 1 a 5 estudiantes. Si el desafío lo requiere, puedes sumar integrantes de otras universidades o países.",
-    ],
-  },
-  {
-    id: "faq-modalidad",
-    title: "¿El Rally es presencial o virtual?",
-    points: [
-      "El Rally se desarrolla en formato híbrido, con actividades en línea y encuentros en las sedes de la red. El lanzamiento oficial es el 19 de agosto de 2027 en UST Santiago de Chile.",
-    ],
-  },
-  {
-    id: "faq-entrega",
-    title: "¿Qué debo entregar para participar?",
-    points: [
-      "Un video pitch de hasta 2 minutos publicado en YouTube, que presente el problema, la solución, el impacto y la viabilidad de tu propuesta. El enlace se entrega antes del 15 de octubre de 2027.",
-    ],
-  },
-  {
-    id: "faq-postulacion",
-    title: "¿Dónde registro a mi equipo?",
-    points: [
-      "En el formulario oficial de registro de equipos disponible en esta web. Completa los datos de la persona responsable y de cada integrante hasta el 30 de septiembre de 2027.",
-    ],
-  },
-  {
-    id: "faq-idioma",
-    title: "¿En qué idioma se presenta la propuesta?",
-    points: [
-      "El video pitch debe realizarse en español. Las actividades y comunicaciones oficiales del Rally se desarrollan en español.",
-    ],
-  },
-];
