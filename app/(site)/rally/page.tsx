@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Globe2, Users } from "lucide-react";
 import { Reveal, TextReveal } from "@/components/reveal";
-import { RallyOrbit } from "@/components/rally/rally-orbit";
+import { RallyField } from "@/components/rally/rally-field";
 import { RallyTimeline } from "@/components/rally/rally-timeline";
 import { RallyAccordion } from "@/components/rally/rally-accordion";
 import { RallySpotlightCard } from "@/components/rally/rally-spotlight-card";
@@ -115,7 +115,7 @@ export default function RallyPage() {
             </div>
 
             <Reveal delay={0.12} y={22} blur={false}>
-              <RallyOrbit />
+              <RallyField />
             </Reveal>
           </div>
         </div>
