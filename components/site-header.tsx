@@ -5,17 +5,10 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
-import { showDevelopmentSections } from "@/lib/features";
 
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/conferencia", label: "Conferencia" },
-  ...(showDevelopmentSections
-    ? [
-        { href: "/cursos", label: "Cursos" },
-        { href: "/gestion", label: "Software" },
-      ]
-    : []),
   { href: "/biblioteca", label: "Biblioteca" },
 ];
 
