@@ -48,7 +48,7 @@ export function HackathonRegistrationForm() {
       className="rounded-[1.75rem] border border-line/70 bg-white/70 p-7 shadow-soft backdrop-blur sm:p-8"
     >
       <p className="text-2xs font-semibold tracking-[0.2em] text-muted uppercase">
-        Hackathon Sustentable 2027
+        Rally Sustentable 2027
       </p>
       <h2 className="mt-2 font-display text-2xl font-normal tracking-[-0.02em] text-ink">
         Datos del equipo
