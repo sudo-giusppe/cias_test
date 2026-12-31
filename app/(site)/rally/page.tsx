@@ -81,7 +81,7 @@ export default function RallyPage() {
               <TextReveal delay={0.16}>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Link
-                    href="/conferencia/registro-equipos"
+                    href="/rally/registro"
                     className="group inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-paper shadow-[0_18px_40px_-24px_rgba(20,53,30,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-moss"
                   >
                     Registrar equipo
@@ -305,7 +305,7 @@ export default function RallyPage() {
               </TextReveal>
               <TextReveal delay={0.15}>
                 <Link
-                  href="/conferencia/registro-equipos"
+                  href="/rally/registro"
                   className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-moss"
                 >
                   Registrar mi equipo
@@ -476,7 +476,7 @@ export default function RallyPage() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/conferencia/registro-equipos"
+                href="/rally/registro"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-forest-deep transition-all duration-300 hover:-translate-y-0.5 hover:bg-lime-deep"
               >
                 Registrar mi equipo

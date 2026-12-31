@@ -165,7 +165,7 @@ export function RallyField() {
 
       for (const pulse of pointer.pulses) {
         const age = (now - pulse.start) / 1000;
-        if (age > 1.1) continue;
+        if (age < 0 || age > 1.1) continue;
         const waveRadius = age * half * 1.35;
         const pulseDx = baseX - pulse.x;
         const pulseDy = baseY - pulse.y;
@@ -322,9 +322,10 @@ export function RallyField() {
       for (const pulse of pointer.pulses) {
         const age = (now - pulse.start) / 1000;
         if (age > 1.1) continue;
-        const progress = age / 1.1;
+        const progress = Math.min(1, Math.max(0, age / 1.1));
+        const radius = Math.max(0, progress * half * 1.35);
         context.beginPath();
-        context.arc(pulse.x, pulse.y, progress * half * 1.35, 0, Math.PI * 2);
+        context.arc(pulse.x, pulse.y, radius, 0, Math.PI * 2);
         context.strokeStyle = `rgba(242, 201, 76, ${(1 - progress) * 0.38})`;
         context.lineWidth = 1;
         context.stroke();
