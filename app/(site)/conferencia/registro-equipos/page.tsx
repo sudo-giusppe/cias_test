@@ -5,9 +5,9 @@ import { Reveal, TextReveal } from "@/components/reveal";
 import { HackathonRegistrationForm } from "@/components/hackathon-registration-form";
 
 export const metadata: Metadata = {
-  title: "Registro de equipos · Hackathon Sustentable 2027",
+  title: "Registro de equipos · Rally Sustentable 2027",
   description:
-    "Registro de equipos estudiantiles para el Hackathon Sustentable 2027 de la Conferencia Internacional América Sustentable.",
+    "Registro de equipos estudiantiles para el Rally Sustentable 2027 de la Conferencia Internacional América Sustentable.",
 };
 
 const steps = [
@@ -55,7 +55,7 @@ export default function RegistroEquiposPage() {
             <TextReveal>
               <div className="inline-flex items-center gap-2 rounded-full border border-line/70 bg-white/60 px-3.5 py-1.5 text-2xs font-semibold tracking-[0.18em] text-moss uppercase backdrop-blur">
                 <span className="size-1.5 rounded-full bg-lime-deep" />
-                Hackathon Sustentable 2027
+                Rally Sustentable 2027
               </div>
             </TextReveal>
 
@@ -67,7 +67,7 @@ export default function RegistroEquiposPage() {
 
             <TextReveal delay={0.12}>
               <p className="mt-6 text-[15px] leading-[1.75] text-ink-soft sm:text-base">
-                Completa los datos del equipo para participar en el Hackathon Sustentable 2027.
+                Completa los datos del equipo para participar en el Rally Sustentable 2027.
                 El desafío y las indicaciones para la entrega del video se comunican al confirmar
                 el registro.
               </p>
