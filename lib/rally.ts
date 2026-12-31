@@ -25,12 +25,6 @@ export const rallySubnav = [
   { label: "Preguntas", href: "#faq" },
 ];
 
-export const rallyStats = [
-  { value: "1–5", label: "integrantes por equipo" },
-  { value: "2 min", label: "para presentar tu video pitch" },
-  { value: "2", label: "categorías de premiación" },
-];
-
 export const rallyMilestones: Array<{
   date: string;
   dateEnd?: string;

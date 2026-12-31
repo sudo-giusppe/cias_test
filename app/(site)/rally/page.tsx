@@ -11,7 +11,6 @@ import {
   rallyBases,
   rallyCriteria,
   rallyFaqs,
-  rallyStats,
   rallySteps,
   rallySubnav,
 } from "@/lib/rally";
@@ -133,22 +132,6 @@ export default function RallyPage() {
             >
               {item.label}
             </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Stats */}
-      <div className="relative border-b border-line/70 bg-paper/60">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 divide-y divide-line/70 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
-          {rallyStats.map((stat, index) => (
-            <Reveal key={stat.label} delay={index * 0.06} y={14}>
-              <div className="px-0 py-6 sm:px-8 sm:first:pl-0">
-                <p className="font-display text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-xs tracking-wide text-muted">{stat.label}</p>
-              </div>
-            </Reveal>
           ))}
         </div>
       </div>
