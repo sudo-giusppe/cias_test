@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useHydrationSafeReducedMotion } from "@/lib/use-reduced-motion";
 
-type DotKind = "back" | "side" | "belly" | "fin" | "dorsal" | "tail" | "eye";
+type DotKind = "back" | "belly" | "fin" | "tail" | "eye";
 
 type WhaleDot = {
   x: number;
@@ -31,75 +31,23 @@ type Bubble = {
   tone: "forest" | "moss" | "leaf";
 };
 
-const GRID_STEP = 0.05;
-const WHALE_LENGTH = 2.6;
-const WHALE_HEAD_X = 1.3;
-const WHALE_SCALE_FACTOR = 0.45;
-const WHALE_WIDE_EXTENT = 1.64;
-const WHALE_TOP_EXTENT = 0.42;
-const WHALE_BOTTOM_EXTENT = 0.86;
-const WHALE_CENTER_OFFSET = 0.22;
-
-const GIRTH = [
-  0.012, 0.05, 0.07, 0.083, 0.092, 0.096, 0.094, 0.087, 0.076, 0.062, 0.048, 0.036, 0.026, 0.019,
-  0.015, 0.013, 0.012,
-];
-
-const FIN_ROOT = { x: 0.6, y: 0.14 };
-const FIN_CONTROL = { x: 0.43, y: 0.49 };
-const FIN_TIP = { x: 0.19, y: 0.83 };
-const FIN_START_RADIUS = 0.11;
-const FIN_END_RADIUS = 0.025;
-
-const FIN_SEGMENTS = Array.from({ length: 16 }, (_, index) => {
-  const pointAt = (t: number) => {
-    const u = 1 - t;
-    return {
-      x: u * u * FIN_ROOT.x + 2 * u * t * FIN_CONTROL.x + t * t * FIN_TIP.x,
-      y: u * u * FIN_ROOT.y + 2 * u * t * FIN_CONTROL.y + t * t * FIN_TIP.y,
-    };
-  };
-  const t0 = index / 16;
-  const t1 = (index + 1) / 16;
-  return {
-    from: pointAt(t0),
-    to: pointAt(t1),
-    fromRadius: FIN_START_RADIUS + (FIN_END_RADIUS - FIN_START_RADIUS) * t0,
-    toRadius: FIN_START_RADIUS + (FIN_END_RADIUS - FIN_START_RADIUS) * t1,
-  };
-});
-
-const WHALE_EYE = { x: 0.85, y: -0.02 };
-const EYE_CLEARANCE = 0.045;
+const GRID_STEP = 0.058;
+const WHALE_SCALE_FACTOR = 0.52;
 
 const COLORS: Record<DotKind, [number, number, number]> = {
   back: [30, 77, 43],
-  side: [47, 107, 59],
   belly: [110, 171, 93],
   fin: [47, 107, 59],
-  dorsal: [30, 77, 43],
-  tail: [47, 107, 59],
+  tail: [30, 77, 43],
   eye: [20, 53, 30],
 };
 
 const BASE_ALPHA: Record<DotKind, number> = {
   back: 0.82,
-  side: 0.88,
-  belly: 0.94,
-  fin: 0.9,
-  dorsal: 0.85,
-  tail: 0.8,
+  belly: 0.92,
+  fin: 0.88,
+  tail: 0.78,
   eye: 1,
-};
-
-const BASE_SIZE: Record<DotKind, number> = {
-  back: 0.014,
-  side: 0.0135,
-  belly: 0.0135,
-  fin: 0.0125,
-  dorsal: 0.013,
-  tail: 0.013,
-  eye: 0.024,
 };
 
 const LEAF: [number, number, number] = [110, 171, 93];
@@ -127,19 +75,6 @@ function createRandom(seed: number) {
   };
 }
 
-function girth(t: number) {
-  if (t < 0.0625) {
-    return 0.05 * Math.sqrt(clamp(t / 0.0625, 0, 1));
-  }
-  const position = clamp(t, 0, 1) * 15.99;
-  const index = Math.min(15, Math.floor(position));
-  return GIRTH[index] + (GIRTH[index + 1] - GIRTH[index]) * (position - index);
-}
-
-function whaleCenterY(t: number) {
-  return 0.035 - 0.09 * Math.pow(t, 1.3);
-}
-
 function insideCapsule(
   x: number,
   y: number,
@@ -159,85 +94,55 @@ function insideCapsule(
   return (x - nearestX) ** 2 + (y - nearestY) ** 2 <= radius * radius;
 }
 
-function insidePectoralFin(x: number, y: number) {
-  return FIN_SEGMENTS.some((segment) =>
-    insideCapsule(
-      x,
-      y,
-      segment.from.x,
-      segment.from.y,
-      segment.to.x,
-      segment.to.y,
-      segment.fromRadius,
-      segment.toRadius,
-    ),
-  );
-}
-
 function classifyWhalePoint(x: number, y: number): DotKind | null {
-  const t = (WHALE_HEAD_X - x) / WHALE_LENGTH;
+  const body = ((x - 0.12) / 0.7) ** 2 + ((y + 0.01) / 0.4) ** 2 <= 1;
+  const head = ((x - 0.44) / 0.4) ** 2 + ((y + 0.02) / 0.36) ** 2 <= 1;
 
-  if (t >= 0 && t <= 1) {
-    const height = girth(t) * WHALE_LENGTH;
-    const center = whaleCenterY(t);
+  const stock = insideCapsule(x, y, -0.34, 0, -0.88, 0, 0.2, 0.035);
+  const flukeUp = insideCapsule(x, y, -0.82, -0.015, -1.15, -0.45, 0.065, 0.045);
+  const flukeDown = insideCapsule(x, y, -0.82, 0.015, -1.15, 0.45, 0.065, 0.045);
+  const fin = insideCapsule(x, y, 0.22, 0.3, -0.06, 0.54, 0.1, 0.045);
 
-    if (Math.abs(y - center) <= height) {
-      if (Math.hypot(x - WHALE_EYE.x, y - WHALE_EYE.y) < EYE_CLEARANCE) return null;
+  const eye = (x - 0.58) ** 2 + (y + 0.02) ** 2 <= 0.036 ** 2;
+  if (eye) return "eye";
 
-      if (t > 0.015 && t < 0.205) {
-        const mouthShape = Math.sin(Math.PI * clamp(t / 0.205, 0, 1));
-        const mouthY = center + height * (0.26 + 0.3 * mouthShape);
-        if (Math.abs(y - mouthY) < 0.02) return null;
-      }
-
-      const vertical = (y - center) / height;
-      if (vertical < -0.34) return "back";
-      if (vertical > 0.24) return "belly";
-      return "side";
-    }
+  let mouth = false;
+  if (x >= 0.42 && x <= 0.84) {
+    const mouthY = 0.1 + 0.07 * Math.pow((0.84 - x) / 0.42, 1.6);
+    mouth = Math.abs(y - mouthY) < 0.024;
   }
 
-  if (insidePectoralFin(x, y)) return "fin";
+  const tail = stock || flukeUp || flukeDown;
+  const solid = (body || head || tail || fin) && !mouth;
+  if (!solid) return null;
 
-  if (insideCapsule(x, y, -0.24, -0.14, -0.43, -0.25, 0.065, 0.018)) return "dorsal";
-
-  const tailCenter = whaleCenterY(1);
-  if (insideCapsule(x, y, -1.22, tailCenter - 0.005, -1.58, tailCenter - 0.34, 0.07, 0.022)) {
-    return "tail";
-  }
-  if (insideCapsule(x, y, -1.22, tailCenter + 0.005, -1.57, tailCenter + 0.34, 0.07, 0.022)) {
-    return "tail";
-  }
-
-  return null;
+  if (fin) return "fin";
+  if (tail) return "tail";
+  if (y > 0.12) return "belly";
+  return "back";
 }
 
 function createWhaleDots(): WhaleDot[] {
   const random = createRandom(2027);
   const dots: WhaleDot[] = [];
 
-  for (let x = -1.65; x <= 1.3; x += GRID_STEP) {
-    for (let y = -0.42; y <= 0.86; y += GRID_STEP) {
+  for (let x = -1.24; x <= 0.9; x += GRID_STEP) {
+    for (let y = -0.58; y <= 0.62; y += GRID_STEP) {
       const kind = classifyWhalePoint(x, y);
       if (!kind) continue;
+
+      const baseSize =
+        kind === "eye" ? 0.024 : kind === "belly" ? 0.0155 : kind === "tail" ? 0.0165 : 0.0175;
 
       dots.push({
         x,
         y,
         kind,
-        size: BASE_SIZE[kind] * (0.92 + random() * 0.16),
+        size: baseSize * (0.9 + random() * 0.2),
         phase: random() * Math.PI * 2,
       });
     }
   }
-
-  dots.push({
-    x: WHALE_EYE.x,
-    y: WHALE_EYE.y,
-    kind: "eye",
-    size: BASE_SIZE.eye * (0.96 + random() * 0.08),
-    phase: random() * Math.PI * 2,
-  });
 
   return dots;
 }
@@ -311,7 +216,7 @@ export function RallyField() {
 
       if (!placed) {
         whaleX = cx;
-        whaleY = cy - scale * WHALE_CENTER_OFFSET;
+        whaleY = cy;
         placed = true;
       }
     };
@@ -327,7 +232,7 @@ export function RallyField() {
     };
 
     const spawnSpout = () => {
-      const origin = localToWorld(1.06, -0.13);
+      const origin = localToWorld(0.12, -0.42);
       for (let i = 0; i < 18; i += 1) {
         const spread = (random() - 0.5) * 120;
         const lift = 65 + random() * 105;
@@ -362,15 +267,13 @@ export function RallyField() {
         targetY = pointer.ty;
       } else {
         targetX = cx + Math.cos(wavePhase * 0.12) * half * 0.34;
-        targetY =
-          cy - scale * WHALE_CENTER_OFFSET + Math.sin(wavePhase * 0.18) * half * 0.18;
+        targetY = cy + Math.sin(wavePhase * 0.18) * half * 0.2;
       }
 
-      const marginX = scale * WHALE_WIDE_EXTENT;
-      const marginTop = scale * WHALE_TOP_EXTENT;
-      const marginBottom = scale * WHALE_BOTTOM_EXTENT;
+      const marginX = scale * 1.22;
+      const marginY = scale * 0.62;
       targetX = clamp(targetX, marginX, width - marginX);
-      targetY = clamp(targetY, marginTop, height - marginBottom);
+      targetY = clamp(targetY, marginY, height - marginY);
 
       const targetDx = targetX - whaleX;
       const targetDy = targetY - whaleY;
@@ -389,12 +292,12 @@ export function RallyField() {
       }
 
       whaleX = clamp(whaleX + velocityX * dt, marginX, width - marginX);
-      whaleY = clamp(whaleY + velocityY * dt, marginTop, height - marginBottom);
+      whaleY = clamp(whaleY + velocityY * dt, marginY, height - marginY);
 
       const pitchTarget = clamp(
-        Math.atan2(targetDy * facingTarget, Math.abs(targetDx) + half * 0.24) * 0.68,
-        -0.36,
-        0.36,
+        Math.atan2(targetDy * facingTarget, Math.abs(targetDx) + half * 0.22) * 0.72,
+        -0.45,
+        0.45,
       );
       pitch += (pitchTarget - pitch) * clamp(5 * dt, 0, 1);
 
@@ -413,10 +316,10 @@ export function RallyField() {
       if (bubbleTimer <= 0) {
         bubbleTimer = 0.16 + random() * 0.16;
         if (bubbles.length < 46) {
-          const behind = scale * (1.05 + random() * 0.45);
+          const behind = scale * (0.65 + random() * 0.45);
           bubbles.push({
-            x: whaleX - facing * behind + (random() - 0.5) * scale * 0.3,
-            y: whaleY + (random() - 0.5) * scale * 0.35,
+            x: whaleX - facing * behind + (random() - 0.5) * scale * 0.35,
+            y: whaleY + (random() - 0.5) * scale * 0.55,
             vx: -velocityX * 0.08 + (random() - 0.5) * 9,
             vy: -8 - random() * 12,
             gravity: -6,
@@ -463,7 +366,7 @@ export function RallyField() {
         context.fill();
       }
 
-      const finAngle = Math.sin(wavePhase * 1.35) * 0.14;
+      const finAngle = Math.sin(wavePhase * 1.35) * 0.16;
       const cosFin = Math.cos(finAngle);
       const sinFin = Math.sin(finAngle);
 
@@ -472,19 +375,17 @@ export function RallyField() {
         let localY = dot.y;
 
         if (dot.kind === "fin") {
-          const pivotX = 0.6;
-          const pivotY = 0.14;
+          const pivotX = 0.18;
+          const pivotY = 0.28;
           const finX = dot.x - pivotX;
           const finY = dot.y - pivotY;
           localX = pivotX + finX * cosFin - finY * sinFin;
           localY = pivotY + finX * sinFin + finY * cosFin;
         }
 
-        const bodyT = clamp((WHALE_HEAD_X - dot.x) / WHALE_LENGTH, 0, 1);
-        const tailWeight = Math.pow(Math.max(0, (bodyT - 0.32) / 0.68), 1.7);
-        const tailWave = tailWeight * 0.1 * Math.sin(wavePhase - bodyT * 4.6);
-        const bodyWave =
-          Math.sin(wavePhase * 0.7 + bodyT * 3.2) * 0.012 * (1 - tailWeight * 0.6);
+        const tailWeight = Math.pow(Math.max(0, (-dot.x - 0.05) / 1.15), 1.6);
+        const tailWave = tailWeight * 0.115 * Math.sin(wavePhase - dot.x * 2.4);
+        const bodyWave = Math.sin(wavePhase * 0.7 + dot.x * 1.3) * 0.012 * (1 - tailWeight * 0.5);
         localY += tailWave + bodyWave;
 
         const flippedX = localX * facing;
@@ -518,7 +419,7 @@ export function RallyField() {
 
     const drawStatic = () => {
       whaleX = cx;
-      whaleY = cy - scale * WHALE_CENTER_OFFSET;
+      whaleY = cy;
       velocityX = 0;
       velocityY = 0;
       facing = 1;
@@ -626,8 +527,8 @@ export function RallyField() {
         aria-hidden="true"
         className="absolute inset-0 size-full"
         style={{
-          maskImage: "radial-gradient(circle at 50% 50%, black 80%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 80%, transparent 100%)",
+          maskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 98%)",
+          WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 62%, transparent 98%)",
         }}
       />
     </div>
