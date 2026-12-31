@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/logo";
-import { showDevelopmentSections } from "@/lib/features";
 
 const columns = [
   {
@@ -9,12 +8,6 @@ const columns = [
     links: [
       { label: "Inicio", href: "/" },
       { label: "Conferencia CIAS 2027", href: "/conferencia" },
-      ...(showDevelopmentSections
-        ? [
-            { label: "Cursos y capacitación", href: "/cursos" },
-            { label: "Software", href: "/gestion" },
-          ]
-        : []),
       { label: "Biblioteca de papers", href: "/biblioteca" },
     ],
   },

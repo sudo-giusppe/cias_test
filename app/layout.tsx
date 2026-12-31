@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s · América Sustentable",
   },
   description:
-    "Red académica latinoamericana de sustentabilidad: Conferencia Internacional CIAS, cursos de capacitación y software de gestión alineado a la Ley REP.",
+    "Red académica latinoamericana de sustentabilidad: Conferencia Internacional CIAS y biblioteca de papers.",
 };
 
 export default function RootLayout({

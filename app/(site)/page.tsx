@@ -2,9 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { GlobeAmericas } from "@/components/globe-americas";
 import { ThreeTslLogo } from "@/components/three-tsl-logo";
-import { showDevelopmentSections } from "@/lib/features";
 import { Reveal, TextReveal } from "@/components/reveal";
-import { ArrowRight, Recycle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -54,15 +53,6 @@ export default function HomePage() {
                   Explorar la conferencia
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-                {showDevelopmentSections && (
-                  <Link
-                    href="/gestion"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/50 px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:bg-white"
-                  >
-                    <Recycle className="size-4" />
-                    Probar la plataforma
-                  </Link>
-                )}
               </div>
             </TextReveal>
 
